@@ -7,6 +7,7 @@ pip install -r requirements.txt
 python app.py          # Windows: py app.py   (or double-click run.bat)
 ```
 Open **http://127.0.0.1:5000**.
+Hosted link  **https://lunarwanderer.pythonanywhere.com/
 
 - **Accounts:** run `py create_accounts.py` once to load the 25 accounts from `accounts.csv` (1 admin, 5 staff technicians, 19 students). With no accounts at all, the first visit asks you to create the administrator.
 - **Forgot password:** emails a reset link. Set this up by copying `.env.example` to `.env` (see DEPLOY.md).
