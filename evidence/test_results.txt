@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/campus-tracker
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 34 items
+
+tests/test_tracker.py::test_T1_valid_ticket PASSED                       [  2%]
+tests/test_tracker.py::test_T2_missing_fields[title] PASSED              [  5%]
+tests/test_tracker.py::test_T2_missing_fields[category] PASSED           [  8%]
+tests/test_tracker.py::test_T2_missing_fields[location] PASSED           [ 11%]
+tests/test_tracker.py::test_T2_missing_fields[description] PASSED        [ 14%]
+tests/test_tracker.py::test_T2_missing_fields[priority] PASSED           [ 17%]
+tests/test_tracker.py::test_T3_invalid_category PASSED                   [ 20%]
+tests/test_tracker.py::test_T4_photo_validation PASSED                   [ 23%]
+tests/test_tracker.py::test_T5_duplicate_warning PASSED                  [ 26%]
+tests/test_tracker.py::test_T5b_resolved_tickets_not_flagged PASSED      [ 29%]
+tests/test_tracker.py::test_T6_reporter_cannot_assign PASSED             [ 32%]
+tests/test_tracker.py::test_T7_valid_assignment PASSED                   [ 35%]
+tests/test_tracker.py::test_T8_invalid_technician PASSED                 [ 38%]
+tests/test_tracker.py::test_T9_status_transition PASSED                  [ 41%]
+tests/test_tracker.py::test_T10_invalid_transition PASSED                [ 44%]
+tests/test_tracker.py::test_T11_resolution_note_required PASSED          [ 47%]
+tests/test_tracker.py::test_T12_metrics PASSED                           [ 50%]
+tests/test_tracker.py::test_T13_unknown_id PASSED                        [ 52%]
+tests/test_tracker.py::test_T14_concurrent_assignment PASSED             [ 55%]
+tests/test_tracker.py::test_X1_login_rules PASSED                        [ 58%]
+tests/test_tracker.py::test_X2_reporter_privacy PASSED                   [ 61%]
+tests/test_tracker.py::test_X3_return_and_reassign_keep_history PASSED   [ 64%]
+tests/test_tracker.py::test_X4_history_is_append_only PASSED             [ 67%]
+tests/test_tracker.py::test_X5_reopen_and_feedback PASSED                [ 70%]
+tests/test_tracker.py::test_X6_filters_and_search PASSED                 [ 73%]
+tests/test_tracker.py::test_X7_health PASSED                             [ 76%]
+tests/test_tracker.py::test_P1_first_run_setup_creates_admin_once PASSED [ 79%]
+tests/test_tracker.py::test_P2_signup_is_reporter_only_and_persists PASSED [ 82%]
+tests/test_tracker.py::test_P3_email_domain_and_signup_toggle PASSED     [ 85%]
+tests/test_tracker.py::test_P4_change_password_and_admin_reset PASSED    [ 88%]
+tests/test_tracker.py::test_P5_login_rate_limit PASSED                   [ 91%]
+tests/test_tracker.py::test_P6_sync_revision_changes_in_realtime PASSED  [ 94%]
+tests/test_tracker.py::test_P7_admin_creates_technician_and_changes_role PASSED [ 97%]
+tests/test_tracker.py::test_P8_forgot_and_reset_password PASSED          [100%]
+
+============================= 34 passed in 17.95s ==============================

@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTC Service Desk · Rathinam Technical Campus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230a1d37%27/%3E%3Ctext x=%2716%27 y=%2720%27 font-family=%27Segoe UI,Arial%27 font-weight=%27800%27 font-size=%2711%27 fill=%27white%27 text-anchor=%27middle%27%3ERTC%3C/text%3E%3Crect y=%2728%27 width=%2711%27 height=%274%27 fill=%27%23f37021%27/%3E%3Crect x=%2711%27 y=%2728%27 width=%2711%27 height=%274%27 fill=%27%231e88e5%27/%3E%3Crect x=%2722%27 y=%2728%27 width=%2710%27 height=%274%27 fill=%27%232e9b4f%27/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0a1d37; --navy-2:#10284a; --navy-3:#1a3560;
+  --bg:#f4f6f9; --panel:#ffffff; --ink:#0f1c2e; --ink-2:#334155; --muted:#667085; --line:#e4e8ee; --line-2:#eef1f5;
+  --brand:#1b4f9c; --brand-600:#163f7d; --brand-50:#eef4fc; --brand-100:#dbe7f8;
+  --rtc-orange:#f37021; --rtc-blue:#1e88e5; --rtc-green:#2e9b4f;
+  --open:#1e6fd9; --assigned:#7c3aed; --progress:#d97706; --resolved:#15803d;
+  --danger:#c62828; --ok:#15803d; --warn:#b45309;
+  --radius:10px; --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+  --shadow-lg:0 12px 32px rgba(10,29,55,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.55 "Segoe UI","Inter",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand);cursor:pointer;text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;letter-spacing:-.015em}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.num,.kpi .val,td{font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+.tri{height:4px;background:linear-gradient(90deg,var(--rtc-orange) 0 33.3%,var(--rtc-blue) 33.3% 66.6%,var(--rtc-green) 66.6%)}
+/* ---------- brand mark ---------- */
+.mark{width:40px;height:40px;border-radius:9px;background:#fff;display:grid;place-items:center;position:relative;overflow:hidden;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.mark b{font:800 13px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.04em;color:var(--navy);margin-top:-3px}
+.mark:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--rtc-orange) 0 33.3%,var(--rtc-blue) 33.3% 66.6%,var(--rtc-green) 66.6%)}
+.mark.lg{width:52px;height:52px;border-radius:12px}.mark.lg b{font-size:16px}
+/* ---------- login ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.login-hero{background:radial-gradient(1200px 600px at 10% 0%,#163a6b 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0d2547 100%);color:#fff;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.login-hero>*{position:relative}
+.brand-row{display:flex;align-items:center;gap:14px}
+.brand-row .t1{font-weight:700;font-size:17px;letter-spacing:.01em}
+.brand-row .t2{font-size:12px;color:#9fb3d1;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#ffb27d}
+.login-hero h1{font-size:40px;line-height:1.12;margin:14px 0 14px;font-weight:700;max-width:560px}
+.login-hero p.lead{color:#c3d0e4;max-width:520px;font-size:15.5px;margin:0}
+.feat{display:grid;gap:14px;margin-top:30px;max-width:520px}
+.feat div{display:flex;gap:14px;align-items:flex-start}
+.feat .fi{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.feat b{display:block;font-size:14px}.feat span{color:#9fb3d1;font-size:13px}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:12px;color:#8ea3c4}
+.hero-foot .tri{width:120px;border-radius:2px;margin-bottom:8px}
+.login-box{display:flex;align-items:center;justify-content:center;padding:40px;background:#fff}
+.login-card{width:100%;max-width:400px}
+.login-card h2{font-size:24px}
+.demo-list{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.demo-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line-2);background:#fff;padding:10px 12px;text-align:left;cursor:pointer;transition:background .12s}
+.demo-btn:last-child{border-bottom:0}
+.demo-btn:hover{background:var(--brand-50)}
+.demo-btn .avatar{width:30px;height:30px;font-size:11px}
+.demo-btn b{display:block;font-size:13px}.demo-btn small{color:var(--muted);font-size:12px}
+.demo-btn .go{margin-left:auto;color:var(--muted)}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:22px 0 4px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---------- shell ---------- */
+#app{display:grid;grid-template-columns:264px 1fr;min-height:100vh;background:linear-gradient(90deg,var(--navy) 264px,var(--bg) 264px)}
+aside{background:var(--navy);color:#b9c6da;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;border-right:1px solid #071528}
+.side-brand{display:flex;align-items:center;gap:12px;padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.side-brand .t1{color:#fff;font-weight:700;font-size:14px;line-height:1.25}
+.side-brand .t2{font-size:11px;color:#8ea3c4;letter-spacing:.05em;text-transform:uppercase}
+#nav{padding:10px 12px;overflow:auto;flex:1}
+.nav-sep{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#6f84a6;padding:16px 10px 6px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left;position:relative;font-weight:500;transition:background .12s,color .12s}
+.nav-btn:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav-btn.active{background:rgba(255,255,255,.09);color:#fff;font-weight:600}
+.nav-btn.active:before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--rtc-orange)}
+.nav-btn .cnt{margin-left:auto;font-size:11px;font-weight:700;background:rgba(255,255,255,.1);color:#dbe4f2;border-radius:99px;padding:1px 8px;min-width:22px;text-align:center}
+.nav-btn .cnt.alert{background:var(--rtc-orange);color:#fff}
+.side-user{margin:10px 12px 12px;padding:12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:10px}
+.side-user .nm{color:#fff;font-weight:600;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-user .dp{font-size:11.5px;color:#8ea3c4}
+.icon-btn{border:0;background:transparent;color:#8ea3c4;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer;margin-left:auto}
+.icon-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.side-foot{padding:0 20px 14px;font-size:11px;color:#5f7497;line-height:1.5}
+main{min-width:0;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:16px;padding:14px 32px;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.crumbs{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.crumbs b{color:var(--ink-2);font-weight:600}
+header.top h2{font-size:20px;font-weight:700;margin-top:1px}
+.subtitle{font-size:13px;color:var(--muted)}
+.spacer{flex:1}
+.datechip{font-size:12.5px;color:var(--ink-2);border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;display:inline-flex;gap:7px;align-items:center}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2a5fb0,var(--brand-600));color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.role-pill{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:99px;display:inline-block}
+.role-admin{background:#fdecec;color:#b42318}.role-technician{background:#f1ecfe;color:#6941c6}.role-reporter{background:#e8f2fd;color:#175cd3}
+.side-user .role-pill{background:rgba(255,255,255,.1);color:#ffd2b3}
+.bell{position:relative;border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:38px;cursor:pointer;display:grid;place-items:center;color:var(--ink-2)}
+.bell:hover{background:var(--brand-50)}
+.bell .dot{position:absolute;top:-6px;right:-6px;background:var(--rtc-orange);color:#fff;font-size:10px;border-radius:99px;padding:1px 6px;font-weight:700;border:2px solid #fff}
+.notif-panel{position:absolute;right:32px;top:70px;width:380px;max-height:460px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);z-index:50}
+.notif-item{padding:11px 16px;border-bottom:1px solid var(--line-2);cursor:pointer;font-size:13px;display:flex;gap:10px}
+.notif-item:hover{background:#f8fafc}.notif-item.unread{background:#f3f7fd}
+.notif-item.unread:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rtc-orange);flex:none;margin-top:7px}
+.notif-item small{color:var(--muted)}
+.content{padding:26px 32px 64px;max-width:1440px;width:100%}
+/* ---------- components ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h3{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card-head h3{margin:0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.btn{border:1px solid #d0d5dd;background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:background .12s,border-color .12s,box-shadow .12s;white-space:nowrap;color:var(--ink-2);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn:hover{background:#f8fafc;border-color:#b8c0cc}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.primary:hover{background:var(--brand-600);border-color:var(--brand-600)}
+.btn.accent{background:var(--rtc-orange);border-color:var(--rtc-orange);color:#fff}.btn.accent:hover{filter:brightness(.95)}
+.btn.success{background:var(--ok);color:#fff;border-color:var(--ok)}.btn.warn{background:#d97706;color:#fff;border-color:#d97706}
+.btn.danger{background:#fff;color:var(--danger);border-color:#f1c0c0}.btn.danger:hover{background:#fef3f2}
+.btn.sm{padding:5px 10px;font-size:12.5px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn svg.i{width:16px;height:16px}
+label.f{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:var(--ink-2)}
+label.f .req{color:var(--danger)}
+.input,select.input,textarea.input{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:9px 12px;background:#fff;outline:none;transition:border-color .12s,box-shadow .12s;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(27,79,156,.12)}
+.input.err{border-color:var(--danger);background:#fffbfa}
+.ferr{color:var(--danger);font-size:12px;margin-top:4px;min-height:0}
+.field{margin-bottom:16px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)}.small{font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-Open{background:#eff6ff;color:var(--open);border-color:#d1e3fb}.s-Assigned{background:#f5f3ff;color:var(--assigned);border-color:#e4dcfd}
+.s-InProgress{background:#fffaeb;color:#b54708;border-color:#fde7b0}.s-Resolved{background:#ecfdf3;color:var(--resolved);border-color:#c6f0d7}
+.p-Low{background:#f8fafc;color:#475467;border-color:#e4e7ec}.p-Medium{background:#f0f9ff;color:#026aa2;border-color:#cdeafb}
+.p-High{background:#fff6ed;color:#c4320a;border-color:#fddcc4}.p-Critical{background:#fef3f2;color:#b42318;border-color:#fbd0cc}
+.tag{font-size:12px;background:#f2f4f7;border-radius:6px;padding:2px 8px;color:#344054;white-space:nowrap}
+.overdue{color:var(--danger);font-weight:600}
+.sla-ok{color:var(--ok);font-weight:600}
+.ico-t{display:inline-flex;align-items:center;gap:5px}
+td .ico-t{white-space:nowrap}
+.ico-t svg.i{width:15px;height:15px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{white-space:nowrap;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);background:#f9fafb;font-weight:600;position:sticky;top:0}
+th:first-child{border-top-left-radius:8px}th:last-child{border-top-right-radius:8px}
+td{padding:12px 14px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .1s}tbody tr:hover{background:#f7f9fc}
+tbody tr:last-child td{border-bottom:0}
+tr.is-overdue td:first-child{box-shadow:inset 3px 0 0 var(--danger)}
+.table-wrap{border:1px solid var(--line);border-radius:8px;overflow:auto}
+.tcode{font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;font-weight:700;color:var(--brand);white-space:nowrap;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters .input{width:auto;min-width:130px;padding:7px 10px;font-size:13px}
+.search{position:relative;display:inline-flex;align-items:center}
+.search svg.i{position:absolute;left:10px;color:var(--muted);width:16px;height:16px}
+.search .input{padding-left:34px!important;min-width:240px}
+.chip{border:1px solid #d0d5dd;background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{background:#f8fafc}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip svg.i{width:14px;height:14px}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty svg.i{width:28px;height:28px;display:block;margin:0 auto 8px;color:#98a2b3}
+/* KPI */
+.kpi{position:relative;padding:18px 20px}
+.kpi .top{display:flex;align-items:center;justify-content:space-between}
+.kpi .lbl{color:var(--muted);font-size:12.5px;font-weight:600}
+.kpi .ki{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--kbg);color:var(--kc)}
+.kpi .val{font-size:30px;font-weight:700;margin-top:6px;letter-spacing:-.02em;line-height:1.15}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:12px;margin:9px 0;font-size:13px}
+.bar{height:8px;background:#eef1f5;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .6s}
+.donut{width:148px;height:148px;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:22px;background:#fff;border-radius:50%}
+.donut-c{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-weight:700;font-size:26px}
+.donut-c small{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.legend div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px;border-bottom:1px solid var(--line)}
+.cols .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.cols .c .pair{display:flex;gap:2px;align-items:flex-end;height:100%}
+.cols .c .pair i{width:9px;border-radius:3px 3px 0 0;display:block;min-height:2px}
+.cols-x{display:flex;gap:6px;margin-top:4px}.cols-x small{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+/* stepper */
+.stepper{display:flex;align-items:center;margin:14px 0 2px}
+.step{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:86px;font-size:12px;color:var(--muted);text-align:center}
+.step .dotc{width:26px;height:26px;border-radius:50%;border:2px solid #d0d5dd;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.step .dotc svg.i{width:14px;height:14px;stroke-width:3}
+.step.done .dotc{background:var(--brand);border-color:var(--brand);color:#fff}
+.step.cur .dotc{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 4px rgba(27,79,156,.14)}
+.step.cur{color:var(--ink);font-weight:700}
+.step-line{flex:1;height:2px;background:#d0d5dd;margin-bottom:22px}.step-line.done{background:var(--brand)}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(10,29,55,.45);z-index:100;display:flex;justify-content:flex-end;animation:fade .15s}
+.drawer{width:min(780px,100%);height:100%;background:var(--bg);overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.2);animation:slide .2s}
+.drawer-head{background:#fff;padding:20px 26px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.drawer-head:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--rtc-orange) 0 33.3%,var(--rtc-blue) 33.3% 66.6%,var(--rtc-green) 66.6%)}
+.drawer-body{padding:20px 26px;display:grid;gap:16px}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}@keyframes fade{from{opacity:0}}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px}
+.kv div small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:2px}
+.desc{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line-2);white-space:pre-wrap;color:var(--ink-2)}
+.timeline{position:relative;padding-left:24px}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;margin-bottom:16px}
+.tl:before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 0 0 1px var(--brand)}
+.tl.a-note:before,.tl.a-attachment:before,.tl.a-feedback:before{background:#98a2b3;box-shadow:0 0 0 1px #98a2b3}
+.tl.a-resolved:before{background:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.tl.a-returned:before,.tl.a-reopened:before{background:var(--rtc-orange);box-shadow:0 0 0 1px var(--rtc-orange)}
+.tl .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.photos img{width:140px;height:105px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.action-box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.action-box > b{font-size:14px}
+.resolution{background:#f0fbf4;border:1px solid #c6f0d7;border-left:3px solid var(--ok);border-radius:10px;padding:14px 16px}
+.dup{border:1px solid #fcd9a8;border-left:3px solid var(--rtc-orange);background:#fffaf3;border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.dup b{color:#b54708}
+.dup ul{margin:8px 0 0;padding-left:18px}
+.dup li{margin:4px 0}
+.qr-banner{background:var(--brand-50);border:1px solid var(--brand-100);color:var(--brand-600);border-radius:8px;padding:9px 12px;margin-bottom:14px;font-size:13px;display:flex;gap:8px;align-items:center}
+.drop{border:1.5px dashed #c5cdd9;border-radius:10px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s;background:#fafbfc}
+.drop:hover,.drop.drag{border-color:var(--brand);background:var(--brand-50)}
+.drop .di{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 8px;color:var(--brand)}
+.progress{height:6px;background:#e6eaf0;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .2s}
+.preview{max-height:150px;border-radius:8px;margin-top:10px;border:1px solid var(--line)}
+.form-section{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+.steps-list{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps-list li{counter-increment:s;display:flex;gap:12px;margin:0 0 14px;font-size:13px;color:var(--ink-2)}
+.steps-list li:before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--brand-50);color:var(--brand);font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+#toasts{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--navy);color:#fff;padding:11px 16px;border-radius:8px;box-shadow:var(--shadow-lg);max-width:420px;animation:fade .2s;font-size:13px;border-left:4px solid var(--rtc-blue)}
+.toast.err{border-left-color:#f97066}.toast.ok{border-left-color:var(--rtc-green)}
+.success-card{text-align:center;padding:40px 30px}
+.success-card .ok-ic{width:60px;height:60px;border-radius:50%;background:#ecfdf3;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.success-card .ok-ic svg.i{width:30px;height:30px;stroke-width:2.4}
+.success-card .big{font-size:32px;font-weight:800;color:var(--brand);font-family:"Cascadia Mono",ui-monospace,Consolas,monospace;margin:4px 0 10px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:400;display:grid;place-items:center;cursor:zoom-out}
+.lightbox img{max-width:92vw;max-height:92vh;border-radius:10px}
+.stars button{border:0;background:none;font-size:22px;cursor:pointer;color:#d0d5dd;padding:0 2px}
+.stars button.on{color:#f59e0b}
+.mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;background:#fff}
+.has-logo .mark:after{display:none}
+.auth-logo{display:none;margin-bottom:22px}
+.has-logo .auth-logo{display:block}
+.auth-logo img{max-height:96px;max-width:260px;object-fit:contain}
+.has-logo .mark{width:56px;height:48px}.has-logo .mark.lg{width:76px;height:66px}
+.linkbtn{border:0;background:none;color:var(--brand);font-weight:600;cursor:pointer;padding:0;font-size:13px}
+.linkbtn:hover{text-decoration:underline}
+.notice{background:#f0fbf4;border:1px solid #c6f0d7;color:#14532d;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.tabs{display:flex;background:#f2f4f7;border-radius:9px;padding:4px;margin:0 0 20px}
+.tabs button{flex:1;border:0;background:transparent;padding:8px;border-radius:7px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ok);border:1px solid #c6f0d7;background:#f0fbf4;border-radius:99px;padding:4px 10px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+.live.off{color:var(--muted);border-color:var(--line);background:#f8fafc}.live.off:before{animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(21,128,61,.5)}70%{box-shadow:0 0 0 7px rgba(21,128,61,0)}100%{box-shadow:0 0 0 0 rgba(21,128,61,0)}}
+.overlay.center{justify-content:center;align-items:center}
+.modal{width:min(460px,92vw);animation:fade .15s}
+.setup-badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-50);border-radius:99px;padding:4px 10px;margin-bottom:12px}
+select.mini{border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:12.5px;background:#fff}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){#app{grid-template-columns:1fr}aside{position:static;height:auto}.side-foot,.nav-sep,.side-user{display:none}#nav{display:flex;flex-wrap:wrap;gap:4px}.nav-btn{width:auto}
+  .g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}#login{grid-template-columns:1fr}.login-hero{display:none}.kv{grid-template-columns:1fr 1fr}
+  .content{padding:16px}header.top{padding:12px 16px}.hide-sm,.datechip{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="hidden">
+  <div class="login-hero">
+    <div class="brand-row"><div class="mark lg"><b>RTC</b><img data-logo alt="" hidden></div><div><div class="t1">Rathinam Technical Campus</div><div class="t2">Eachanari · Coimbatore</div></div></div>
+    <div>
+      <span class="eyebrow"><i data-ic="shield"></i> IT &amp; Facilities Service Desk</span>
+      <h1>Report it once.<br>Track it to resolution.</h1>
+      <p class="lead">One place for every lab, IT, network and facility issue on campus. Every ticket has a clear owner, a controlled status and a recorded fix.</p>
+      <div class="feat">
+        <div><span class="fi"><i data-ic="user-check"></i></span><span><b>Clear ownership</b>Admins assign every ticket to an active technician.</span></div>
+        <div><span class="fi"><i data-ic="flow"></i></span><span><b>Controlled workflow</b>Open → Assigned → In Progress → Resolved, checked by the server.</span></div>
+        <div><span class="fi"><i data-ic="chart"></i></span><span><b>Measurable service</b>Live open count, resolution time and SLA tracking for every department.</span></div>
+      </div>
+    </div>
+    <div class="hero-foot"><div><div class="tri"></div>Rathinam Techzone, Pollachi Road, Eachanari, Coimbatore</div><div>Smart Campus Service Desk</div></div>
+  </div>
+  <div class="login-box">
+    <div class="login-card">
+      <div class="auth-logo"><img data-logo alt="Rathinam Technical Campus"></div>
+      <div id="qrNotice" class="qr-banner hidden"></div>
+      <!-- first run: create administrator -->
+      <div id="setupPane" class="hidden">
+        <span class="setup-badge"><i data-ic="shield"></i>First-time setup</span>
+        <h2>Create the administrator account</h2>
+        <p class="muted" style="margin:6px 0 20px">This account manages users, assigns technicians and sees the service dashboard. It can only be created once.</p>
+        <form id="setupForm" novalidate>
+          <div class="field"><label class="f">Full name</label><input class="input" name="name" placeholder="e.g. IT Services Head"></div>
+          <div class="field"><label class="f">Email</label><input class="input" name="email" type="email" autocomplete="username"></div>
+          <div class="field"><label class="f">Department</label><select class="input" name="department" data-depts></select></div>
+          <div class="field"><label class="f">Password</label><input class="input" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div class="field"><label class="f">Confirm password</label><input class="input" name="confirm" type="password" autocomplete="new-password"></div>
+          <div class="ferr" data-err style="margin-bottom:10px"></div>
+          <button class="btn primary" style="width:100%;justify-content:center;padding:11px">Create admin &amp; continue</button>
+        </form>
+      </div>
+      <!-- normal: sign in / sign up -->
+      <div id="authPane" class="hidden">
+        <h2 id="authTitle">Sign in to Service Desk</h2>
+        <p class="muted" id="authSub" style="margin:6px 0 18px">Use your campus email and password.</p>
+        <div id="authNotice" class="notice hidden"></div>
+        <div class="tabs" id="authTabs"><button type="button" class="on" data-tab="in">Sign in</button><button type="button" data-tab="up">Create account</button></div>
+        <form id="loginForm">
+          <div class="field"><label class="f">Campus email</label><input class="input" id="lEmail" type="email" autocomplete="username" required></div>
+          <div class="field"><div class="row" style="justify-content:space-between;margin-bottom:6px"><label class="f" style="margin:0">Password</label><button type="button" class="linkbtn" id="forgotLink">Forgot password?</button></div><input class="input" id="lPass" type="password" autocomplete="current-password" required></div>
+          <div id="loginErr" class="ferr" style="margin-bottom:10px"></div>
+          <button class="btn primary" style="width:100%;justify-content:center;padding:11px" type="submit">Sign in</button>
+        </form>
+        <form id="forgotForm" class="hidden" novalidate>
+          <div class="field"><label class="f">Campus email</label><input class="input" name="email" type="email" autocomplete="username"></div>
+          <div class="ferr" data-err style="margin-bottom:10px"></div>
+          <button class="btn primary" style="width:100%;justify-content:center;padding:11px">Email me a reset link</button>
+          <p class="small" style="margin-top:14px"><button type="button" class="linkbtn" data-back>← Back to sign in</button></p>
+        </form>
+        <form id="resetForm" class="hidden" novalidate>
+          <div class="field"><label class="f">New password</label><input class="input" name="new_password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div class="field"><label class="f">Confirm new password</label><input class="input" name="confirm" type="password" autocomplete="new-password"></div>
+          <div class="ferr" data-err style="margin-bottom:10px"></div>
+          <button class="btn primary" style="width:100%;justify-content:center;padding:11px">Set new password</button>
+          <p class="small" style="margin-top:14px"><button type="button" class="linkbtn" data-back>← Back to sign in</button></p>
+        </form>
+        <form id="signupForm" class="hidden" novalidate>
+          <div class="field"><label class="f">Full name</label><input class="input" name="name" autocomplete="name"></div>
+          <div class="field"><label class="f">Campus email</label><input class="input" name="email" type="email" autocomplete="username"><div class="hint" id="domainHint"></div></div>
+          <div class="field"><label class="f">Department</label><select class="input" name="department" data-depts></select></div>
+          <div class="field"><label class="f">Password</label><input class="input" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+          <div class="field"><label class="f">Confirm password</label><input class="input" name="confirm" type="password" autocomplete="new-password"></div>
+          <div class="ferr" data-err style="margin-bottom:10px"></div>
+          <button class="btn primary" style="width:100%;justify-content:center;padding:11px">Create account</button>
+          <p class="small muted" style="margin-top:14px">Student and staff accounts can report issues. Technician and admin accounts are created by the administrator.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="hidden">
+  <aside>
+    <div class="tri"></div>
+    <div class="side-brand"><div class="mark"><b>RTC</b><img data-logo alt="" hidden></div><div><div class="t1">Rathinam Technical Campus</div><div class="t2">Service Desk</div></div></div>
+    <nav id="nav"></nav>
+    <div class="side-user"><div class="avatar" id="avatar"></div><div style="min-width:0"><div class="nm" id="whoName"></div><div class="dp"><span class="role-pill" id="whoRole"></span> <span id="whoDept"></span></div></div><button class="icon-btn" id="pwBtn" title="Change password" style="margin-left:auto"><i data-ic="key"></i></button><button class="icon-btn" id="logoutBtn" title="Sign out" style="margin-left:0"><i data-ic="logout"></i></button></div>
+    <div class="side-foot">Rathinam Techzone, Coimbatore<br>Open → Assigned → In Progress → Resolved</div>
+  </aside>
+  <main>
+    <header class="top">
+      <div><div class="crumbs">Service Desk <span>/</span> <b id="crumb">Dashboard</b></div><h2 id="viewTitle">Dashboard</h2><div class="subtitle" id="viewSub"></div></div>
+      <div class="spacer"></div>
+      <span class="live off" id="liveChip" title="Updates appear automatically">Connecting…</span>
+      <span class="datechip" id="today"></span>
+      <button class="btn accent" id="newBtn"><i data-ic="plus"></i>New ticket</button>
+      <button class="bell" id="bellBtn" title="Notifications"><i data-ic="bell"></i><span class="dot hidden" id="bellDot"></span></button>
+    </header>
+    <div id="notifPanel" class="notif-panel hidden"></div>
+    <div class="content" id="view"></div>
+  </main>
+</section>
+
+<div id="toasts"></div>
+
+<script>
+/* =========================================================================
+   State & API
+   ========================================================================= */
+const S = { token:null, user:null, meta:null, view:null, techs:[], filters:{}, qrLocation:null, timer:null };
+const IC = {
+  dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  all:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  new:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  mine:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  queue:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  reported:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  clip:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  checkc:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  'user-check':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+  flow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 3 3v7"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  timer:'<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+};
+const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+function hydrateIcons(root=document){ root.querySelectorAll('i[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); }); }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const store = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){} } };
+
+async function api(method, path, body, opts={}) {
+  const headers = {};
+  if (S.token) headers.Authorization = 'Bearer ' + S.token;
+  let payload;
+  if (body instanceof FormData) payload = body;
+  else if (body !== undefined) { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body); }
+  const res = await fetch(path, { method, headers, body: payload });
+  let data = {};
+  try { data = await res.json(); } catch(e) {}
+  if (res.status === 401 && S.token && !opts.noLogout) { logout(true); throw Object.assign(new Error('Session expired. Please sign in again.'), {status:401}); }
+  if (!res.ok) throw Object.assign(new Error(data.error || ('Request failed ('+res.status+')')), {status:res.status, data});
+  return data;
+}
+// XHR upload with real progress bar
+function upload(method, path, form, onProgress) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open(method, path);
+    x.setRequestHeader('Authorization', 'Bearer ' + S.token);
+    x.upload.onprogress = e => { if (e.lengthComputable && onProgress) onProgress(e.loaded / e.total); };
+    x.onload = () => { let d={}; try{d=JSON.parse(x.responseText)}catch(e){}
+      if (x.status>=200 && x.status<300) resolve(d); else reject(Object.assign(new Error(d.error||('Request failed ('+x.status+')')),{status:x.status,data:d})); };
+    x.onerror = () => reject(new Error('Network error'));
+    x.send(form);
+  });
+}
+function toast(msg, kind='') { const t=document.createElement('div'); t.className='toast '+kind; t.textContent=msg; $('#toasts').appendChild(t); setTimeout(()=>t.remove(), 4200); }
+
+/* ---------- formatting ---------- */
+const fmtDate = s => s ? new Date(s).toLocaleString([], {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}) : '—';
+function dur(sec){ sec=Math.abs(sec); const d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+  return (d?d+'d ':'')+(h?h+'h ':'')+(!d?m+'m':'').trim() || '0m'; }
+function ago(s){ const sec=(Date.now()-new Date(s))/1000; return sec<60?'just now':dur(sec)+' ago'; }
+const sBadge = s => `<span class="badge s-${s.replace(' ','')}">${esc(s)}</span>`;
+const pBadge = p => `<span class="badge p-${p}">${esc(p)}</span>`;
+function slaText(t){
+  if (t.status==='Resolved') return t.met_sla ? `<span class="sla-ok ico-t">${ic('checkc')}Within SLA</span>` : `<span class="overdue ico-t">${ic('x')}SLA missed</span>`;
+  const r = t.sla_seconds_remaining;
+  return r < 0 ? `<span class="overdue ico-t">${ic('alert')}Overdue ${dur(-r)}</span>` : `<span class="muted ico-t">${ic('clock')}Due in ${dur(r)}</span>`;
+}
+function initials(n){ return (n||'?').replace(/[^A-Za-z\s]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase(); }
+
+/* =========================================================================
+   Auth
+   ========================================================================= */
+$('#loginForm').onsubmit = e => { e.preventDefault(); doLogin(); };
+$('#authTabs').onclick = e => { const b = e.target.closest('button'); if (b) authTab(b.dataset.tab); };
+const AUTH_TXT = {in:['Sign in to Service Desk','Use your campus email and password.'], up:['Create your account','For students and staff reporting campus issues.'],
+  forgot:['Forgot your password?','Enter your campus email and we will send you a link to reset it.'], reset:['Choose a new password','Your new password must be at least 8 characters.']};
+function authTab(t){
+  $('#authTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab===t));
+  ['in','up','forgot','reset'].forEach(k => $({in:'#loginForm',up:'#signupForm',forgot:'#forgotForm',reset:'#resetForm'}[k]).classList.toggle('hidden', k!==t));
+  $('#authTabs').classList.toggle('hidden', !(t==='in'||t==='up') || !S.allowSignup);
+  $('#authTitle').textContent = AUTH_TXT[t][0]; $('#authSub').textContent = AUTH_TXT[t][1];
+}
+function authNotice(msg){ const n=$('#authNotice'); n.textContent = msg||''; n.classList.toggle('hidden', !msg); }
+$('#forgotLink').onclick = () => { authNotice(''); $('#forgotForm').email.value = $('#lEmail').value; authTab('forgot'); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { authNotice(''); authTab('in'); });
+$('#forgotForm').onsubmit = async e => { e.preventDefault(); const f=e.target, err=f.querySelector('[data-err]'); err.textContent='';
+  const btn=f.querySelector('button.primary'); btn.disabled=true;
+  try { const r = await api('POST','/auth/forgot',{email:f.email.value.trim()},{noLogout:true}); authTab('in'); authNotice(r.message); }
+  catch(x){ err.textContent=x.message; } finally { btn.disabled=false; } };
+$('#resetForm').onsubmit = async e => { e.preventDefault(); const f=e.target, err=f.querySelector('[data-err]'); err.textContent='';
+  if (f.new_password.value.length<8) { err.textContent='Password must be at least 8 characters.'; return; }
+  if (f.new_password.value!==f.confirm.value) { err.textContent='Passwords do not match.'; return; }
+  try { const r = await api('POST','/auth/reset',{token:S.resetToken,new_password:f.new_password.value},{noLogout:true});
+    S.resetToken=null; f.reset(); authTab('in'); authNotice(r.message); }
+  catch(x){ err.textContent=x.message; } };
+async function accountForm(form, path){
+  const err = form.querySelector('[data-err]'); err.textContent = '';
+  form.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+  const d = Object.fromEntries(new FormData(form));
+  if ((d.password||'').length < 8) { form.password.classList.add('err'); err.textContent = 'Password must be at least 8 characters.'; return; }
+  if (d.password !== d.confirm) { form.confirm.classList.add('err'); err.textContent = 'Passwords do not match.'; return; }
+  delete d.confirm;
+  const btn = form.querySelector('button.primary'); btn.disabled = true;
+  try {
+    const r = await api('POST', path, d, {noLogout:true});
+    S.token = r.token; S.user = r.user; store.set('ct_token', r.token); form.reset();
+    toast(path==='/setup' ? 'Administrator account created. Welcome!' : 'Account created. Welcome, ' + r.user.name + '!', 'ok');
+    await boot();
+  } catch(e) {
+    err.textContent = e.message;
+    if (e.data && e.data.fields) Object.keys(e.data.fields).forEach(k => form[k] && form[k].classList.add('err'));
+  } finally { btn.disabled = false; }
+}
+$('#setupForm').onsubmit = e => { e.preventDefault(); accountForm(e.target, '/setup'); };
+$('#signupForm').onsubmit = e => { e.preventDefault(); accountForm(e.target, '/auth/register'); };
+async function showAuth(){
+  let st = {needs_setup:false, allow_signup:true, departments:[]};
+  try { st = await api('GET','/setup/status', undefined, {noLogout:true}); } catch(e){}
+  document.querySelectorAll('[data-depts]').forEach(sel => sel.innerHTML = '<option value="">Select department…</option>' + st.departments.map(d=>`<option>${esc(d)}</option>`).join(''));
+  $('#setupPane').classList.toggle('hidden', !st.needs_setup);
+  $('#authPane').classList.toggle('hidden', st.needs_setup);
+  S.allowSignup = st.allow_signup;
+  $('#domainHint').textContent = st.email_domain ? 'Use your @' + st.email_domain + ' email address.' : '';
+  authTab(S.resetToken ? 'reset' : 'in');
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+}
+
+async function doLogin(){
+  $('#loginErr').textContent='';
+  try {
+    const r = await api('POST', '/auth/login', {email:$('#lEmail').value.trim(), password:$('#lPass').value}, {noLogout:true});
+    S.token = r.token; S.user = r.user; store.set('ct_token', r.token);
+    await boot();
+  } catch(e) { $('#loginErr').textContent = e.message; }
+}
+async function logout(expired){
+  if (!expired && S.token) { try { await api('POST','/auth/logout'); } catch(e){} }
+  S.token=null; S.user=null; S.rev=null; store.set('ct_token', null); clearInterval(S.timer); closeDrawer();
+  await showAuth();
+  if (expired) $('#loginErr').textContent = 'Your session ended. Please sign in again.';
+}
+$('#logoutBtn').onclick = () => logout(false);
+$('#newBtn').onclick = () => go('new');
+function modal(title, html, onSubmit, okLabel='Save'){
+  const ov = document.createElement('div'); ov.className = 'overlay center';
+  ov.innerHTML = `<form class="modal card" novalidate><div class="card-head"><h3>${title}</h3><span class="spacer"></span><button type="button" class="btn sm" data-x>${ic('x')}</button></div>${html}
+    <div class="ferr" data-err></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn" data-x>Cancel</button><button class="btn primary">${okLabel}</button></div></form>`;
+  const f = ov.querySelector('form');
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-x]')) ov.remove(); });
+  f.onsubmit = async e => { e.preventDefault(); f.querySelector('[data-err]').textContent = '';
+    try { await onSubmit(Object.fromEntries(new FormData(f))); ov.remove(); } catch(err) { f.querySelector('[data-err]').textContent = err.message; } };
+  document.body.appendChild(ov); const first = f.querySelector('input,select'); if (first) first.focus();
+}
+$('#pwBtn').onclick = () => modal('Change password', `
+  <div class="field"><label class="f">Current password</label><input class="input" type="password" name="current_password" autocomplete="current-password"></div>
+  <div class="field"><label class="f">New password</label><input class="input" type="password" name="new_password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+  <div class="field"><label class="f">Confirm new password</label><input class="input" type="password" name="confirm" autocomplete="new-password"></div>`,
+  async d => { if (d.new_password !== d.confirm) throw new Error('New passwords do not match.'); delete d.confirm;
+    await api('POST','/auth/change-password', d, {noLogout:true}); toast('Password changed. Other devices were signed out.','ok'); }, 'Change password');
+
+/* =========================================================================
+   Navigation
+   ========================================================================= */
+const NAV = {
+  reporter:   [['Service Desk', [['new','Report an Issue'], ['mine','My Tickets']]]],
+  technician: [['My Work', [['queue','Assigned to Me']]], ['Service Desk', [['new','Report an Issue'], ['reported','Reported by Me']]]],
+  admin:      [['Operations', [['dashboard','Service Dashboard'], ['all','All Tickets']]], ['Administration', [['users','Users & Technicians']]], ['Service Desk', [['new','Report an Issue']]]],
+};
+const TITLES = {dashboard:'Service Dashboard', all:'All Tickets', new:'Report an Issue', mine:'My Tickets', queue:'Assigned to Me', users:'Users & Technicians', reported:'Reported by Me'};
+const SUBS = {
+  dashboard:'Service performance across campus departments, labs and facilities',
+  all:'Every reported issue across campus — assign, reassign and monitor',
+  new:'Raise a hardware, software, network or facility issue',
+  mine:'Follow the status of issues you have reported',
+  queue:'Your work queue, sorted by priority and SLA',
+  users:'Manage campus accounts, roles and technician availability',
+  reported:'Issues you raised as a reporter',
+};
+S.counts = {};
+function renderNav(){
+  const c = S.counts;
+  $('#nav').innerHTML = NAV[S.user.role].map(([sec, items]) => `<div class="nav-sep">${sec}</div>` + items.map(([k,l]) => {
+    const n = c[k], alert = c[k+'_alert'];
+    return `<button class="nav-btn ${S.view===k?'active':''}" data-v="${k}">${ic(k)}<span>${l}</span>${alert?`<span class="cnt alert" title="Overdue">${alert}</span>`:(n?`<span class="cnt">${n}</span>`:'')}</button>`;
+  }).join('')).join('');
+}
+async function updateCounts(){
+  try {
+    if (S.user.role==='admin') { const m = await api('GET','/dashboard/metrics'); S.counts = {all:m.open_count, dashboard_alert:m.overdue_count}; }
+    else { const t = (await api('GET','/tickets')).tickets; const act = t.filter(x=>x.status!=='Resolved');
+      S.counts = S.user.role==='technician' ? {queue:act.length, queue_alert:act.filter(x=>x.overdue).length} : {mine:act.length}; }
+    renderNav();
+  } catch(e){}
+}
+$('#nav').onclick = e => { const b=e.target.closest('.nav-btn'); if (b) go(b.dataset.v); };
+
+function go(v, silent){
+  S.view = v; renderNav(); $('#viewTitle').textContent = TITLES[v]; $('#crumb').textContent = TITLES[v]; $('#viewSub').textContent = SUBS[v] || '';
+  $('#newBtn').classList.toggle('hidden', v==='new');
+  const r = {dashboard:viewDashboard, all:viewAll, new:viewNew, mine:viewMine, queue:viewQueue, users:viewUsers, reported:viewReported}[v];
+  if (!silent) $('#view').innerHTML = '<div class="card empty">Loading…</div>';
+  r().then(() => hydrateIcons($('#view'))).catch(e => { $('#view').innerHTML = `<div class="card empty">${ic('alert')}${esc(e.message)}</div>`; });
+}
+
+async function boot(){
+  try { const me = await api('GET','/auth/me'); S.user = me.user; } catch(e) { return logout(true); }
+  S.meta = S.meta || await api('GET','/meta');
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#avatar').textContent = initials(S.user.name);
+  $('#whoName').textContent = S.user.name;
+  $('#whoRole').textContent = S.user.role; $('#whoRole').className = 'role-pill role-' + S.user.role;
+  $('#whoDept').textContent = S.user.department || '';
+  if (S.user.role === 'admin') { try { S.techs = (await api('GET','/technicians')).technicians; } catch(e){} }
+  const first = S.qrLocation ? 'new' : NAV[S.user.role][0][1][0][0];
+  go(first);
+  $('#today').innerHTML = ic('calendar') + new Date().toLocaleDateString([], {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+  pollNotifs(); clearInterval(S.timer); S.rev = null; S.timer = setInterval(syncTick, 4000); syncTick();
+}
+
+/* =========================================================================
+   Notifications
+   ========================================================================= */
+/* ---------- real-time: poll the change feed, refresh what is on screen ---------- */
+async function syncTick(){
+  if (!S.token) return;
+  try {
+    const r = await api('GET', '/sync');
+    $('#liveChip').className = 'live'; $('#liveChip').textContent = 'Live';
+    if (S.rev && r.rev !== S.rev) liveRefresh();
+    if (r.unread !== S.unread) pollNotifs();
+    S.rev = r.rev; S.unread = r.unread;
+  } catch(e) { $('#liveChip').className = 'live off'; $('#liveChip').textContent = 'Reconnecting…'; }
+}
+function liveRefresh(){
+  updateCounts();
+  const a = document.activeElement;
+  const busy = a && $('#view').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
+  if (S.view === 'new' || busy) return;          // never wipe what the user is typing
+  go(S.view, true);
+}
+async function pollNotifs(){
+  if (!S.token) return;
+  updateCounts();
+  try {
+    const n = await api('GET','/notifications');
+    $('#bellDot').textContent = n.unread; $('#bellDot').classList.toggle('hidden', !n.unread);
+    $('#notifPanel').innerHTML = `<div style="padding:12px 16px;border-bottom:1px solid var(--line)" class="row"><b>Notifications</b><div class="spacer"></div><a id="markRead" class="small">Mark all read</a></div>` +
+      (n.notifications.length ? n.notifications.map(x => `<div class="notif-item ${x.is_read?'':'unread'}" data-t="${x.ticket_id||''}"><div>${esc(x.message)}<br><small>${ago(x.created_at)}</small></div></div>`).join('') : '<div class="empty">No notifications yet</div>');
+  } catch(e){}
+}
+$('#bellBtn').onclick = e => { e.stopPropagation(); $('#notifPanel').classList.toggle('hidden'); };
+$('#notifPanel').onclick = async e => {
+  e.stopPropagation();
+  if (e.target.id === 'markRead') { await api('POST','/notifications/read'); pollNotifs(); return; }
+  const it = e.target.closest('.notif-item'); if (it && it.dataset.t) { $('#notifPanel').classList.add('hidden'); openTicket(it.dataset.t); }
+};
+document.addEventListener('click', () => $('#notifPanel').classList.add('hidden'));
+
+/* =========================================================================
+   New ticket (with live duplicate check, photo upload progress, QR prefill)
+   ========================================================================= */
+async function viewNew(){
+  const m = S.meta;
+  const opt = (arr, sel) => arr.map(x => `<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
+  $('#view').innerHTML = `
+  <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start">
+    <form class="card" id="tForm" novalidate>
+      <div class="card-head"><h3>New ticket</h3><span class="spacer"></span><span class="small muted">Fields marked <span style="color:var(--danger)">*</span> are required</span></div>
+      ${S.qrLocation ? `<div class="qr-banner">${ic('pin')}<span>Location auto-filled from workstation QR code: <b>${esc(S.qrLocation)}</b></span></div>` : ''}
+      <div class="form-section">Issue details</div>
+      <div class="field"><label class="f">Title <span class="req">*</span></label><input class="input" name="title" maxlength="120" placeholder="e.g. Lab PC not starting"><div class="ferr" data-e="title"></div></div>
+      <div class="field"><label class="f">Description <span class="req">*</span></label><textarea class="input" name="description" rows="4" maxlength="2000" placeholder="What happened? Any error message? Since when?"></textarea><div class="ferr" data-e="description"></div></div>
+      <div class="grid g3">
+        <div class="field"><label class="f">Category <span class="req">*</span></label><select class="input" name="category"><option value="">Select…</option>${opt(m.categories)}</select><div class="ferr" data-e="category"></div></div>
+        <div class="field"><label class="f">Priority <span class="req">*</span></label><select class="input" name="priority"><option value="">Select…</option>${m.priorities.map(p=>`<option value="${p}">${p} · SLA ${m.sla_hours[p]}h</option>`).join('')}</select><div class="ferr" data-e="priority"></div></div>
+        <div class="field"><label class="f">Department</label><select class="input" name="department"><option value="">${esc(S.user.department||'—')} (mine)</option>${opt(m.departments)}</select><div class="ferr" data-e="department"></div></div>
+      </div>
+      <div class="form-section">Where is it?</div>
+      <div class="field"><label class="f">Location / Lab / Workstation <span class="req">*</span></label>
+        <input class="input" name="location" list="locList" placeholder="e.g. CSE AI Lab - PC-12" value="${esc(S.qrLocation||'')}">
+        <datalist id="locList">${m.locations.map(l=>`<option value="${esc(l)}">`).join('')}</datalist>
+        <div class="hint">Use the lab name and workstation number, e.g. "AI&amp;DS Lab 1 - PC-05". We check for existing open tickets here.</div>
+        <div class="ferr" data-e="location"></div></div>
+      <div id="dupBox"></div>
+      <div class="field"><label class="f">Photo evidence (optional)</label>
+        <div class="drop" id="drop"><div class="di">${ic('camera')}</div>Drag a photo here or <a>browse files</a><br><small>${m.photo.allowed.join(', ').toUpperCase()} · max ${Math.round(m.photo.max_bytes/1048576)} MB</small></div>
+        <input type="file" id="photo" accept="image/*" class="hidden">
+        <div id="photoInfo"></div>
+        <div class="progress hidden" id="prog"><i></i></div>
+        <div class="ferr" data-e="photo"></div></div>
+      <div class="row" style="padding-top:6px;border-top:1px solid var(--line-2);margin-top:6px"><button class="btn primary" type="submit" id="submitBtn">${ic('arrow')}Submit ticket</button><span class="small muted">Your name, department and the time are recorded automatically.</span></div>
+    </form>
+    <div class="grid">
+      <div class="card"><h3>What happens next</h3>
+        <ol class="steps-list">
+        <li><span><b>Open</b> — your ticket gets an ID and the service desk is notified.</span></li>
+        <li><span><b>Assigned</b> — an administrator assigns a technician.</span></li>
+        <li><span><b>In Progress</b> — the technician starts work and posts updates.</span></li>
+        <li><span><b>Resolved</b> — the fix is recorded. Not fixed? Reopen it from My Tickets.</span></li></ol></div>
+      <div class="card"><h3>Response targets (SLA)</h3>${m.priorities.map(p=>`<div class="row" style="justify-content:space-between;margin:6px 0">${pBadge(p)}<b>${m.sla_hours[p]} hours</b></div>`).join('')}</div>
+    </div>
+  </div>`;
+  S.qrLocation = null;
+  const f = $('#tForm'); let file = null, dupTimer;
+  const drop = $('#drop'), inp = $('#photo');
+  drop.onclick = () => inp.click();
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('drag'); };
+  drop.ondragleave = () => drop.classList.remove('drag');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('drag'); if (e.dataTransfer.files[0]) pick(e.dataTransfer.files[0]); };
+  inp.onchange = () => inp.files[0] && pick(inp.files[0]);
+  function pick(fl){
+    const ext = (fl.name.split('.').pop()||'').toLowerCase(); const err = f.querySelector('[data-e=photo]');
+    err.textContent = '';
+    if (!m.photo.allowed.includes(ext)) { err.textContent = 'Unsupported file type .'+ext; file=null; $('#photoInfo').innerHTML=''; return; }
+    if (fl.size > m.photo.max_bytes) { err.textContent = 'File too large ('+(fl.size/1048576).toFixed(1)+' MB). Max 5 MB.'; file=null; $('#photoInfo').innerHTML=''; return; }
+    file = fl;
+    $('#photoInfo').innerHTML = `<div class="row small" style="margin-top:8px">${ic('clip')} ${esc(fl.name)} · ${(fl.size/1024).toFixed(0)} KB <a id="rmPhoto">remove</a></div><img class="preview" src="${URL.createObjectURL(fl)}">`;
+    $('#rmPhoto').onclick = () => { file=null; inp.value=''; $('#photoInfo').innerHTML=''; };
+  }
+  const runDup = async () => {
+    const loc = f.location.value.trim(); if (loc.length < 2) { $('#dupBox').innerHTML=''; return; }
+    try {
+      const q = new URLSearchParams({location:loc, title:f.title.value, category:f.category.value});
+      const d = await api('GET','/tickets/duplicate-check?'+q);
+      $('#dupBox').innerHTML = d.duplicate_warning ? `<div class="dup"><b class="ico-t">${ic('alert')}${esc(d.message)}</b>
+        <div class="small">Please check these before submitting — you can still submit if your issue is different. Tickets are never merged automatically.</div>
+        <ul>${d.details.map(x=>`<li><span class="tcode">${x.ticket_id}</span> · ${esc(x.title)} · ${sBadge(x.status)} ${pBadge(x.priority)} <span class="small muted">(${esc(x.location)} · ${x.reasons.join(', ')} · ${ago(x.created_at)})</span></li>`).join('')}</ul></div>` : '';
+    } catch(e){}
+  };
+  ['input','change'].forEach(ev => f.addEventListener(ev, e => { if (['location','title','category'].includes(e.target.name)) { clearTimeout(dupTimer); dupTimer = setTimeout(runDup, 350); } }));
+  if (f.location.value) runDup();
+
+  f.onsubmit = async e => {
+    e.preventDefault();
+    f.querySelectorAll('.ferr').forEach(x => x.textContent=''); f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+    // client-side check for fast feedback (server re-validates everything)
+    const need = {title:'Title is required', description:'Description is required', category:'Category is required', priority:'Priority is required', location:'Location is required'};
+    let bad = false;
+    for (const [k,msg] of Object.entries(need)) if (!f[k].value.trim()) { showErr(k,msg); bad=true; }
+    if (bad) return toast('Please fill all required fields', 'err');
+    const fd = new FormData(f); fd.delete('photo'); if (file) fd.append('photo', file);
+    $('#submitBtn').disabled = true; const prog = $('#prog'); if (file) prog.classList.remove('hidden');
+    try {
+      const r = await upload('POST', '/tickets', fd, p => prog.firstElementChild.style.width = (p*100)+'%');
+      $('#view').innerHTML = `<div class="card success-card"><div class="ok-ic">${ic('check')}</div><h2>Ticket created successfully</h2>
+        <p class="muted">Your ticket ID is</p><div class="big">${r.ticket_id}</div>
+        <p>${sBadge('Open')} ${pBadge(r.ticket.priority)} · SLA due ${fmtDate(r.ticket.due_at)}</p>
+        ${r.duplicate_warning ? `<div class="dup" style="text-align:left;max-width:520px;margin:12px auto"><b>Note:</b> similar open tickets exist here: ${r.matches.join(', ')}. The admin team will see both.</div>` : ''}
+        <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="viewNewT">${ic('arrow')}View ticket</button><button class="btn" id="anotherT">Report another</button></div></div>`;
+      $('#viewNewT').onclick = () => openTicket(r.id); $('#anotherT').onclick = () => go('new');
+      toast(r.ticket_id + ' created', 'ok');
+    } catch(err) {
+      $('#submitBtn').disabled = false; prog.classList.add('hidden');
+      if (err.data && err.data.fields) Object.entries(err.data.fields).forEach(([k,v]) => showErr(k, v));
+      toast(err.message, 'err');
+    }
+  };
+  function showErr(k,msg){ const el=f.querySelector(`[data-e=${k}]`); if (el) el.textContent=msg; if (f[k] && f[k].classList) f[k].classList.add('err'); }
+}
+
+/* =========================================================================
+   Ticket tables
+   ========================================================================= */
+function ticketTable(list, cols){
+  if (!list.length) return `<div class="empty">${ic('inbox')}No tickets match these filters.</div>`;
+  const C = {
+    id: ['ID', t=>`<span class="tcode">${t.ticket_code}</span>`],
+    title: ['Issue', t=>`<b>${esc(t.title)}</b><br><span class="small muted">${esc(t.category)} · ${esc(t.location)}</span>`],
+    status: ['Status', t=>sBadge(t.status)],
+    priority: ['Priority', t=>pBadge(t.priority)],
+    dept: ['Dept', t=>`<span class="tag">${esc(t.department||'—')}</span>`],
+    tech: ['Technician', t=>t.technician_name ? esc(t.technician_name) : `<span class="muted">Unassigned</span>`],
+    reporter: ['Reporter', t=>esc(t.reporter_name)],
+    sla: ['SLA', t=>slaText(t)],
+    created: ['Created', t=>`<span class="small">${fmtDate(t.created_at)}</span>`],
+  };
+  return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th class="${['dept','reporter','created'].includes(c)?'hide-sm':''}">${C[c][0]}</th>`).join('')}</tr></thead><tbody>
+    ${list.map(t=>`<tr data-id="${t.id}" class="${t.overdue?'is-overdue':''}">${cols.map(c=>`<td class="${['dept','reporter','created'].includes(c)?'hide-sm':''}">${C[c][1](t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function bindRows(root){ root.querySelectorAll('tbody tr[data-id]').forEach(tr => tr.onclick = () => openTicket(tr.dataset.id)); }
+
+function filterBar(id, fields){
+  const m = S.meta, f = S.filters[id] || (S.filters[id] = {});
+  const sel = (k, label, arr) => `<select class="input" data-k="${k}"><option value="">${label}: all</option>${arr.map(x=>`<option ${f[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  const parts = {
+    q: `<span class="search">${ic('search')}<input class="input" data-k="q" placeholder="Search ticket ID, title, location…" value="${esc(f.q||'')}"></span>`,
+    status: sel('status','Status',m.statuses), priority: sel('priority','Priority',m.priorities),
+    category: sel('category','Category',m.categories), department: sel('department','Dept',m.departments),
+    tech: `<select class="input" data-k="technician_id"><option value="">Technician: all</option><option value="none" ${f.technician_id==='none'?'selected':''}>Unassigned</option>${S.techs.map(t=>`<option value="${t.user_id}" ${String(f.technician_id)===String(t.user_id)?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`,
+    dates: `<input class="input" type="date" data-k="date_from" value="${f.date_from||''}" title="Created from"><input class="input" type="date" data-k="date_to" value="${f.date_to||''}" title="Created to">`,
+    overdue: `<label class="chip ${f.overdue?'on':''}"><input type="checkbox" data-k="overdue" ${f.overdue?'checked':''} class="hidden">${ic('alert')}Overdue only</label>`,
+    sort: `<select class="input" data-k="sort"><option value="newest">Sort: newest</option><option value="priority" ${f.sort==='priority'?'selected':''}>Sort: priority</option><option value="due" ${f.sort==='due'?'selected':''}>Sort: SLA due</option><option value="oldest" ${f.sort==='oldest'?'selected':''}>Sort: oldest</option></select>`,
+    reset: `<button class="btn sm" data-reset="1">Reset</button>`,
+  };
+  return `<div class="filters" data-fb="${id}">${fields.map(k=>parts[k]).join('')}</div>`;
+}
+function bindFilters(id, reload){
+  const bar = document.querySelector(`[data-fb="${id}"]`); if (!bar) return; const f = S.filters[id]; let t;
+  bar.addEventListener('input', e => { const k=e.target.dataset.k; if(!k) return;
+    f[k] = e.target.type==='checkbox' ? e.target.checked : e.target.value;
+    if (e.target.type==='checkbox') e.target.parentElement.classList.toggle('on', e.target.checked);
+    clearTimeout(t); t = setTimeout(reload, k==='q'?300:0); });
+  bar.addEventListener('click', e => { if (e.target.dataset.reset) { S.filters[id] = {}; go(S.view); } });
+}
+function qs(f){ const p = new URLSearchParams(); Object.entries(f||{}).forEach(([k,v]) => { if (v===true) p.set(k,'1'); else if (v) p.set(k,v); }); return p.toString(); }
+
+/* ---------- reporter: My tickets ---------- */
+async function viewMine(){ return listView('mine', '', ['q','status','priority','category','sort','reset'], ['id','title','status','priority','tech','sla','created'], 'Tickets you reported'); }
+async function viewReported(){ return listView('reported', 'scope=reported', ['q','status','priority','sort','reset'], ['id','title','status','priority','tech','sla','created'], 'Tickets you reported'); }
+
+async function listView(id, extra, fields, cols, heading){
+  $('#view').innerHTML = `<div class="card"><div class="card-head"><h3>${heading}</h3><div class="spacer"></div><span class="small muted" id="cnt-${id}"></span></div>${filterBar(id, fields)}<div id="list-${id}"></div></div>`;
+  const load = async () => {
+    const d = await api('GET', '/tickets?' + [extra, qs(S.filters[id])].filter(Boolean).join('&'));
+    $('#cnt-'+id).textContent = d.count + ' ticket(s)';
+    $('#list-'+id).innerHTML = ticketTable(d.tickets, cols); bindRows($('#list-'+id));
+  };
+  bindFilters(id, load); await load();
+}
+
+/* ---------- technician queue ---------- */
+async function viewQueue(){
+  S.filters.queue = S.filters.queue || {sort:'priority'};
+  const all = (await api('GET','/tickets')).tickets;
+  const c = s => all.filter(t=>t.status===s).length;
+  $('#view').innerHTML = `
+    <div class="grid g4" style="margin-bottom:16px">
+      ${kpi('Assigned to me', c('Assigned'), 'Waiting to start', 'purple', 'inbox')}
+      ${kpi('In progress', c('In Progress'), 'Currently being worked on', 'amber', 'wrench')}
+      ${kpi('Overdue', all.filter(t=>t.overdue).length, 'Past the SLA target', 'red', 'alert')}
+      ${kpi('Resolved', c('Resolved'), 'Fixed by you', 'green', 'checkc')}
+    </div>
+    <div class="card"><div class="card-head"><h3>My work queue</h3><div class="spacer"></div><span class="small muted" id="cnt-queue"></span></div>
+    ${filterBar('queue', ['q','status','priority','category','department','overdue','sort','reset'])}<div id="list-queue"></div></div>`;
+  const load = async () => {
+    const d = await api('GET','/tickets?' + qs(S.filters.queue));
+    $('#cnt-queue').textContent = d.count + ' ticket(s)';
+    $('#list-queue').innerHTML = ticketTable(d.tickets, ['id','title','status','priority','dept','reporter','sla']); bindRows($('#list-queue'));
+  };
+  bindFilters('queue', load); await load();
+}
+
+/* ---------- admin: all tickets ---------- */
+async function viewAll(){
+  $('#view').innerHTML = `<div class="card"><div class="card-head"><h3>All tickets</h3>
+    <div class="spacer"></div><span class="small muted" id="cnt-all"></span>
+    <button class="chip" id="qUn">${ic('inbox')}Unassigned</button><button class="chip" id="qOd">${ic('alert')}Overdue</button></div>
+    ${filterBar('all', ['q','status','priority','category','department','tech','dates','overdue','sort','reset'])}<div id="list-all"></div></div>`;
+  const load = async () => {
+    const d = await api('GET','/tickets?' + qs(S.filters.all));
+    $('#cnt-all').textContent = d.count + ' ticket(s)';
+    $('#list-all').innerHTML = ticketTable(d.tickets, ['id','title','status','priority','dept','tech','reporter','sla','created']); bindRows($('#list-all'));
+  };
+  $('#qUn').onclick = () => { S.filters.all = {status:'Open'}; go('all'); };
+  $('#qOd').onclick = () => { S.filters.all = {overdue:true, sort:'due'}; go('all'); };
+  bindFilters('all', load); await load();
+}
+
+/* =========================================================================
+   Admin dashboard
+   ========================================================================= */
+const KPI_C = {blue:['#eef4fc','#1b4f9c'], green:['#ecfdf3','#15803d'], red:['#fef3f2','#c62828'], orange:['#fff4ec','#e0601a'], purple:['#f5f3ff','#7c3aed'], amber:['#fffaeb','#b54708']};
+function kpi(lbl, val, sub, color, icon){ const [bg,c] = KPI_C[color]||KPI_C.blue;
+  return `<div class="card kpi" style="--kbg:${bg};--kc:${c}"><div class="top"><span class="lbl">${lbl}</span><span class="ki">${ic(icon||'chart')}</span></div><div class="val">${val}</div><div class="sub">${sub||''}</div></div>`; }
+function bars(obj, colors){
+  const max = Math.max(1, ...Object.values(obj));
+  return Object.entries(obj).map(([k,v]) => `<div class="bar-row"><span class="small" title="${esc(k)}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(k)}</span><div class="bar"><i style="width:${v/max*100}%;${colors&&colors[k]?'background:'+colors[k]:''}"></i></div><b class="small" style="text-align:right">${v}</b></div>`).join('') || '<div class="muted small">No data</div>';
+}
+async function viewDashboard(){
+  const f = S.filters.dash || (S.filters.dash = {});
+  const m = await api('GET','/dashboard/metrics?' + qs(f));
+  const sc = m.status_counts, total = Math.max(1, m.total_tickets);
+  const SC = {'Open':'#1e6fd9','Assigned':'#7c3aed','In Progress':'#e8930c','Resolved':'#2e9b4f'};
+  let acc = 0; const grad = Object.entries(sc).map(([k,v]) => { const a=acc; acc += v/total*360; return `${SC[k]} ${a}deg ${acc}deg`; }).join(',');
+  const maxDay = Math.max(1, ...m.daily.map(d=>Math.max(d.created,d.resolved)));
+  $('#view').innerHTML = `
+  <div class="filters" data-fb="dash">
+    <span class="small muted" style="font-weight:600">Filter metrics</span>
+    <select class="input" data-k="department"><option value="">All departments</option>${S.meta.departments.map(x=>`<option ${f.department===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+    <select class="input" data-k="priority"><option value="">All priorities</option>${S.meta.priorities.map(x=>`<option ${f.priority===x?'selected':''}>${x}</option>`).join('')}</select>
+    <select class="input" data-k="category"><option value="">All categories</option>${S.meta.categories.map(x=>`<option ${f.category===x?'selected':''}>${x}</option>`).join('')}</select>
+    <input class="input" type="date" data-k="date_from" value="${f.date_from||''}"><input class="input" type="date" data-k="date_to" value="${f.date_to||''}">
+    <button class="btn sm" data-reset="1">Reset</button><div class="spacer"></div><button class="btn sm" id="refreshDash">${ic('refresh')}Refresh</button>
+  </div>
+  <div class="grid g4">
+    ${kpi('Open tickets', m.open_count, `${m.unassigned_count} unassigned · ${sc['Assigned']} assigned · ${sc['In Progress']} in progress`, 'blue', 'inbox')}
+    ${kpi('Avg. resolution time', m.avg_resolution_time, m.avg_resolution_hours!=null ? `${m.avg_resolution_hours} h across ${m.resolved_count} resolved tickets` : 'No resolved tickets yet', 'green', 'timer')}
+    ${kpi('Overdue (SLA breach)', `<span style="color:${m.overdue_count?'var(--danger)':'inherit'}">${m.overdue_count}</span>`, 'Unresolved and past SLA target', 'red', 'alert')}
+    ${kpi('SLA compliance', m.sla_compliance_pct!=null ? m.sla_compliance_pct+'%' : '—', m.avg_feedback_rating!=null ? `Resolved within target · rated ${m.avg_feedback_rating}/5` : 'Resolved within SLA target', 'orange', 'gauge')}
+  </div>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr 1fr;margin-top:16px">
+    <div class="card"><h3>Status pipeline</h3><div class="row" style="gap:22px;flex-wrap:nowrap">
+      <div class="donut" style="background:conic-gradient(${m.total_tickets?grad:'#eef1f7 0 360deg'})"><div class="donut-c"><div>${m.total_tickets}<small>tickets</small></div></div></div>
+      <div class="legend">${Object.entries(sc).map(([k,v])=>`<div><i style="background:${SC[k]}"></i>${k}<b style="margin-left:auto;padding-left:14px">${v}</b></div>`).join('')}</div></div></div>
+    <div class="card"><h3>By category</h3>${bars(m.by_category)}<div class="small muted" style="margin-top:8px">Open now: ${Object.entries(m.open_by_category).map(([k,v])=>`${k} ${v}`).join(' · ')}</div></div>
+    <div class="card"><h3>By priority</h3>${bars(m.by_priority, {Low:'#98a2b3',Medium:'#1e88e5',High:'#f37021',Critical:'#c62828'})}</div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="card-head"><h3>Ticket volume — last 14 days</h3><span class="spacer"></span><div class="legend row small" style="gap:16px"><div><i style="background:#1b4f9c"></i>Created</div><div><i style="background:#2e9b4f"></i>Resolved</div></div></div>
+      <div class="cols">${m.daily.map(d=>`<div class="c" title="${d.date}: ${d.created} created, ${d.resolved} resolved"><div class="pair"><i style="height:${d.created/maxDay*100}%;background:#1b4f9c"></i><i style="height:${d.resolved/maxDay*100}%;background:#2e9b4f"></i></div></div>`).join('')}</div>
+      <div class="cols-x">${m.daily.map(d=>`<small>${d.date.slice(8)}</small>`).join('')}</div></div>
+    <div class="card"><h3>By department</h3>${bars(m.by_department)}</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.3fr 1fr;margin-top:16px">
+    <div class="card"><h3>Technician workload</h3><div class="table-wrap"><table><thead><tr><th>Technician</th><th>Assigned</th><th>In progress</th><th>Overdue</th><th>Resolved</th><th>Avg fix time</th></tr></thead><tbody>
+      ${m.technician_workload.map(t=>`<tr data-tech="${t.user_id}"><td><b>${esc(t.name)}</b> ${t.active?'':'<span class="tag">inactive</span>'}</td><td>${t.assigned}</td><td>${t.in_progress}</td><td class="${t.overdue?'overdue':''}">${t.overdue}</td><td>${t.resolved}</td><td>${t.avg_resolution_hours!=null?t.avg_resolution_hours+' h':'—'}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><h3 class="ico-t">${ic('alert')}Needs attention — overdue</h3>
+      ${m.overdue_tickets.length ? m.overdue_tickets.map(t=>`<div class="row" data-open="${t.id}" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer"><span class="tcode">${t.ticket_id}</span><span style="flex:1;min-width:0">${esc(t.title)}<br><span class="small muted">${esc(t.location)} · ${esc(t.technician_name||'Unassigned')}</span></span>${pBadge(t.priority)}</div>`).join('') : `<div class="empty">${ic('checkc')}All open tickets are within SLA</div>`}
+      ${m.hotspots.length ? `<h3 class="ico-t" style="margin-top:18px">${ic('pin')}Location hotspots</h3>${m.hotspots.map(h=>`<div class="row small"><span style="flex:1">${esc(h.location)}</span><b>${h.open} open</b></div>`).join('')}` : ''}
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:16px"><b>Definitions.</b> ${esc(m.definitions.open_count)} ${esc(m.definitions.avg_resolution_hours)} ${esc(m.definitions.overdue)}</p>`;
+  $('#view').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openTicket(el.dataset.open));
+  $('#view').querySelectorAll('tr[data-tech]').forEach(el => el.onclick = () => { S.filters.all = {technician_id: el.dataset.tech}; go('all'); });
+  $('#refreshDash').onclick = () => go('dashboard');
+  bindFilters('dash', () => go('dashboard'));
+}
+
+/* =========================================================================
+   Users (admin)
+   ========================================================================= */
+async function viewUsers(){
+  const [u, t] = await Promise.all([api('GET','/users'), api('GET','/technicians')]);
+  S.techs = t.technicians;
+  const load = Object.fromEntries(t.technicians.map(x=>[x.user_id, x]));
+  $('#view').innerHTML = `<div class="grid">
+    <div class="card"><h3>Campus accounts (${u.users.length})</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Dept</th><th>Workload</th><th>Actions</th></tr></thead><tbody>
+      ${u.users.map(x=>`<tr style="cursor:default"><td><b>${esc(x.name)}</b></td><td class="small">${esc(x.email)}</td><td>${x.user_id===S.user.user_id ? `<span class="role-pill role-${x.role}">${x.role}</span>` : `<select class="mini" data-role="${x.user_id}">${S.meta.roles.map(r=>`<option ${r===x.role?'selected':''}>${r}</option>`).join('')}</select>`}${x.active?'':' <span class="tag">inactive</span>'}</td><td>${esc(x.department||'—')}</td>
+      <td class="small">${x.role==='technician' ? `${load[x.user_id].assigned} assigned · ${load[x.user_id].in_progress} active` : '—'}</td>
+      <td><div class="row" style="gap:6px;flex-wrap:nowrap">${x.user_id===S.user.user_id ? '<span class="small muted">This is you</span>' : `<button class="btn sm" data-reset-pw="${x.user_id}" data-name="${esc(x.name)}">${ic('key')}Reset password</button><button class="btn sm ${x.active?'danger':''}" data-toggle="${x.user_id}" data-active="${x.active}">${x.active?'Deactivate':'Activate'}</button>`}</div></td></tr>`).join('')}
+    </tbody></table></div></div>
+    <form class="card" id="uForm"><h3>Add a campus account</h3><p class="small muted" style="margin:-6px 0 14px">Create technician and administrator accounts here. Students and staff can also sign up themselves from the login page.</p>
+      <div class="grid g3" style="gap:0 16px"><div class="field"><label class="f">Name</label><input class="input" name="name"></div>
+      <div class="field"><label class="f">Email</label><input class="input" name="email" type="email"></div>
+      <div class="field"><label class="f">Role</label><select class="input" name="role">${['technician','admin','reporter'].map(r=>`<option>${r}</option>`).join('')}</select></div>
+      <div class="field"><label class="f">Department</label><select class="input" name="department">${S.meta.departments.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>
+      <div class="field"><label class="f">Temporary password</label><input class="input" name="password" type="text" placeholder="At least 8 characters" autocomplete="off"><div class="hint">Share it with the user; they can change it after signing in.</div></div></div>
+      <div class="ferr" id="uErr"></div><button class="btn primary">${ic('plus')}Create account</button></form></div>`;
+  $('#view').querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    try { await api('PATCH','/users/'+b.dataset.toggle, {active: b.dataset.active==='1' ? 0 : 1}); toast('User updated','ok'); go('users'); } catch(e){ toast(e.message,'err'); } });
+  $('#view').querySelectorAll('[data-role]').forEach(sel => sel.onchange = async () => {
+    try { await api('PATCH','/users/'+sel.dataset.role, {role: sel.value}); toast('Role updated','ok'); go('users'); } catch(e){ toast(e.message,'err'); go('users'); } });
+  $('#view').querySelectorAll('[data-reset-pw]').forEach(b => b.onclick = () => modal('Reset password — ' + b.dataset.name,
+    `<div class="field"><label class="f">New temporary password</label><input class="input" name="password" type="text" autocomplete="off" placeholder="At least 8 characters"></div><p class="small muted">The user will be signed out everywhere and must use this password next time.</p>`,
+    async d => { await api('PATCH','/users/'+b.dataset.resetPw, {password:d.password}); toast('Password reset','ok'); }, 'Reset password'));
+  $('#uForm').onsubmit = async e => { e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target));
+    try { await api('POST','/users', fd); toast('User created','ok'); go('users'); }
+    catch(err){ $('#uErr').textContent = err.data && err.data.fields ? Object.values(err.data.fields).join('; ') : err.message; } };
+}
+
+/* =========================================================================
+   Ticket detail drawer (role-aware actions)
+   ========================================================================= */
+async function openTicket(id){
+  let t;
+  try { t = await api('GET','/tickets/'+id); } catch(e) { return toast(e.message,'err'); }
+  if (S.user.role==='admin') { try { S.techs = (await api('GET','/technicians')).technicians; } catch(e){} }
+  closeDrawer();
+  const ov = document.createElement('div'); ov.className='overlay'; ov.id='drawer';
+  ov.onclick = e => { if (e.target===ov) closeDrawer(); };
+  const steps = ['Open','Assigned','In Progress','Resolved'], cur = steps.indexOf(t.status);
+  const u = S.user, isAdmin = u.role==='admin', isTech = u.role==='technician' && t.technician_id===u.user_id, isOwner = t.reporter_id===u.user_id;
+  const activeTechs = S.techs.filter(x=>x.active);
+  const techOpts = activeTechs.map(x=>`<option value="${x.user_id}" ${x.user_id===t.technician_id?'disabled':''}>${esc(x.name)} — ${x.assigned} assigned, ${x.in_progress} in progress${x.user_id===t.technician_id?' (current)':''}</option>`).join('');
+
+  let actions = '';
+  if (isAdmin && t.status==='Open') actions += `<div class="action-box"><b>Assign technician</b><div class="row" style="margin-top:8px"><select class="input" id="aTech" style="flex:1"><option value="">Select active technician…</option>${techOpts}</select><input class="input" id="aNote" placeholder="Note (optional)" style="flex:1"><button class="btn primary" id="aBtn">Assign</button></div></div>`;
+  if (isAdmin && (t.status==='Assigned'||t.status==='In Progress')) actions += `<div class="action-box"><b>Reassign / return</b> <span class="small muted">— reason is recorded in history</span>
+    <div class="row" style="margin-top:8px"><select class="input" id="rTech" style="flex:1"><option value="">New technician…</option>${techOpts}</select><input class="input" id="rReason" placeholder="Reason (required)" style="flex:1"></div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="rBtn">Reassign</button><button class="btn danger" id="retBtn">Return to Open</button>${t.status==='Assigned'?`<button class="btn" id="ovBtn" title="Admin override">Start work (override)</button>`:''}</div></div>`;
+  if (isTech && t.status==='Assigned') actions += `<div class="action-box row"><div style="flex:1"><b>Ready to start?</b><br><span class="small muted">Moves the ticket to In Progress and notifies the reporter.</span></div><button class="btn warn" id="startBtn">${ic('play')}Start work</button></div>`;
+  if (isTech && t.status==='In Progress') actions += `<div class="action-box"><b>Resolve ticket</b> <span class="small muted">— resolution note is required</span><textarea class="input" id="resNote" rows="3" placeholder="What was the root cause and what did you fix?" style="margin-top:8px"></textarea><div class="ferr" id="resErr"></div><button class="btn success" id="resBtn" style="margin-top:8px">${ic('check')}Mark as resolved</button></div>`;
+  if ((isOwner||isAdmin) && t.status==='Resolved') actions += `<div class="action-box"><b>Issue still happening?</b><div class="row" style="margin-top:8px"><input class="input" id="roReason" placeholder="Describe what's still wrong" style="flex:1"><button class="btn danger" id="roBtn">${ic('refresh')}Reopen</button></div></div>`;
+  if (isOwner && t.status==='Resolved') actions += `<div class="action-box"><b>Rate this fix</b>${t.feedback_rating?` <span class="small muted">(you rated ${t.feedback_rating}/5)</span>`:''}<div class="row" style="margin-top:6px"><span class="stars" id="stars">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=(t.feedback_rating||0)?'on':''}">★</button>`).join('')}</span><input class="input" id="fbC" placeholder="Comment (optional)" style="flex:1" value="${esc(t.feedback_comment||'')}"><button class="btn" id="fbBtn">Send</button></div></div>`;
+  const canNote = isAdmin || isTech || isOwner;
+
+  ov.innerHTML = `<div class="drawer">
+    <div class="drawer-head"><div class="row"><span class="tcode" style="font-size:16px">${t.ticket_code}</span>${sBadge(t.status)}${pBadge(t.priority)}<span class="tag">${esc(t.category)}</span><div class="spacer"></div><button class="btn sm" id="closeD" title="Close (Esc)">${ic('x')}</button></div>
+      <h2 style="margin-top:8px;font-size:20px">${esc(t.title)}</h2>
+      <div class="stepper">${steps.map((s,i)=>`${i?`<div class="step-line ${i<=cur?'done':''}"></div>`:''}<div class="step ${i<cur||t.status==='Resolved'&&i===cur?'done':''} ${i===cur&&t.status!=='Resolved'?'cur':''}"><div class="dotc">${i<cur||(t.status==='Resolved')?ic('check'):i+1}</div>${s}</div>`).join('')}</div></div>
+    <div class="drawer-body">
+      <div class="card"><div class="kv">
+        <div><small>Location</small><span class="ico-t">${ic('pin')}${esc(t.location)}</span></div><div><small>Department</small>${esc(t.department||'—')}</div><div><small>SLA (${S.meta.sla_hours[t.priority]}h)</small>${slaText(t)}</div>
+        <div><small>Reporter</small>${esc(t.reporter_name)}</div><div><small>Technician</small>${t.technician_name?esc(t.technician_name):'<span class="muted">Unassigned</span>'}</div><div><small>Created</small>${fmtDate(t.created_at)}</div>
+        <div><small>Last update</small>${fmtDate(t.updated_at)}</div><div><small>Due</small>${fmtDate(t.due_at)}</div><div><small>Resolution time</small>${t.resolution_time||'—'}</div>
+      </div><p class="desc">${esc(t.description)}</p></div>
+      ${t.resolution ? `<div class="resolution"><b class="ico-t" style="color:var(--ok)">${ic('checkc')}Resolved by ${esc(t.resolution.technician_name)}</b> <span class="small muted">· ${fmtDate(t.resolution.resolved_at)} · took ${t.resolution_time}</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(t.resolution.resolution_note)}</p></div>` : ''}
+      ${actions}
+      <div class="card"><div class="row"><h3 style="margin:0">Photo evidence (${t.attachments.length})</h3><div class="spacer"></div>${canNote&&t.attachments.length<5?`<label class="btn sm">${ic('camera')}Add photo<input type="file" id="addPhoto" accept="image/*" class="hidden"></label>`:''}</div>
+        <div class="photos" id="photos" style="margin-top:10px">${t.attachments.length?'':'<span class="small muted">No photos attached.</span>'}</div></div>
+      <div class="card"><h3>Activity &amp; audit log</h3>
+        <div class="timeline">${t.history.map(h=>`<div class="tl a-${h.action.split(' ')[0]}"><div><b>${esc(h.action.replace(/^\w/,c=>c.toUpperCase()))}</b> ${h.old_status&&h.old_status!==h.new_status?`${sBadge(h.old_status)} → `:''}${h.new_status&&h.old_status!==h.new_status?sBadge(h.new_status):''}</div>
+          ${h.note?`<div style="white-space:pre-wrap">${esc(h.note)}</div>`:''}<div class="meta">${esc(h.changed_by_name)} (${h.changed_by_role}) · ${fmtDate(h.changed_at)}</div></div>`).join('')}</div>
+        ${canNote && t.status!=='Resolved' ? `<div class="row" style="margin-top:6px"><input class="input" id="noteIn" placeholder="Add a progress note / comment…" style="flex:1"><button class="btn" id="noteBtn">Add note</button></div>` : ''}
+      </div>
+    </div></div>`;
+  document.body.appendChild(ov);
+  $('#closeD').onclick = closeDrawer;
+
+  // load photos with auth -> blob URLs
+  t.attachments.forEach(async a => {
+    try { const r = await fetch(a.url, {headers:{Authorization:'Bearer '+S.token}}); if (!r.ok) return;
+      const url = URL.createObjectURL(await r.blob()); const img = document.createElement('img'); img.src=url; img.title=a.file_name;
+      img.onclick = () => { const lb=document.createElement('div'); lb.className='lightbox'; lb.innerHTML=`<img src="${url}">`; lb.onclick=()=>lb.remove(); document.body.appendChild(lb); };
+      $('#photos') && $('#photos').appendChild(img); } catch(e){}
+  });
+
+  const act = async (fn, okMsg) => { try { const r = await fn(); toast(okMsg || r.message, 'ok'); await openTicket(t.id); refreshView(); pollNotifs(); } catch(e) { toast(e.message, 'err'); } };
+  const V = t.version;
+  const on = (sel, fn) => { const el = $(sel); if (el) el.onclick = fn; };
+  on('#aBtn', () => { const tech=$('#aTech').value; if(!tech) return toast('Select a technician','err'); act(()=>api('PATCH',`/tickets/${t.id}/assign`,{technician_id:+tech, note:$('#aNote').value, version:V})); });
+  on('#rBtn', () => act(()=>api('PATCH',`/tickets/${t.id}/reassign`,{technician_id:+$('#rTech').value||null, reason:$('#rReason').value, version:V})));
+  on('#retBtn', () => act(()=>api('PATCH',`/tickets/${t.id}/status`,{status:'Open', note:$('#rReason').value, version:V})));
+  on('#ovBtn', () => act(()=>api('PATCH',`/tickets/${t.id}/status`,{status:'In Progress', note:'Admin override: '+($('#rReason').value||'started on behalf of technician'), version:V})));
+  on('#startBtn', () => act(()=>api('PATCH',`/tickets/${t.id}/status`,{status:'In Progress', version:V})));
+  on('#resBtn', () => { const n=$('#resNote').value.trim(); if(n.length<5){ $('#resErr').textContent='Resolution note is required (min 5 characters).'; return; } act(()=>api('PATCH',`/tickets/${t.id}/status`,{status:'Resolved', note:n, version:V})); });
+  on('#roBtn', () => act(()=>api('PATCH',`/tickets/${t.id}/status`,{status:'Open', note:$('#roReason').value, version:V})));
+  on('#noteBtn', () => { const n=$('#noteIn').value.trim(); if(!n) return; act(()=>api('POST',`/tickets/${t.id}/notes`,{note:n}),'Note added'); });
+  let rating = t.feedback_rating || 0;
+  const stars = $('#stars'); if (stars) stars.onclick = e => { const b=e.target.closest('button'); if(!b) return; rating=+b.dataset.r; stars.querySelectorAll('button').forEach(x=>x.classList.toggle('on', +x.dataset.r<=rating)); };
+  on('#fbBtn', () => { if(!rating) return toast('Pick a star rating','err'); act(()=>api('POST',`/tickets/${t.id}/feedback`,{rating, comment:$('#fbC').value})); });
+  const ap = $('#addPhoto'); if (ap) ap.onchange = () => { const fd=new FormData(); fd.append('photo', ap.files[0]); act(()=>upload('POST',`/tickets/${t.id}/attachments`, fd)); };
+}
+function closeDrawer(){ const d=$('#drawer'); if (d) d.remove(); }
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeDrawer(); });
+function refreshView(){ if (['all','mine','queue','dashboard','reported'].includes(S.view)) { const keep = $('#drawer'); go(S.view); } }
+
+/* =========================================================================
+   Start
+   ========================================================================= */
+// Official campus logo: put the file at static/logo.png (or logo.svg / logo.jpg) and it is used everywhere.
+function loadLogo(){
+  const tryNext = list => { if (!list.length) return; const src = list[0], img = new Image();
+    img.onload = () => { document.body.classList.add('has-logo');
+      document.querySelectorAll('img[data-logo]').forEach(el => { el.src = src; el.hidden = false; });
+      const fav = document.querySelector('link[rel=icon]'); if (fav) fav.href = src; };
+    img.onerror = () => tryNext(list.slice(1)); img.src = src; };
+  tryNext(['/static/logo.png', '/static/logo.svg', '/static/logo.jpg']);
+}
+(async function start(){
+  // QR deep-link: /?location=CSE%20AI%20Lab%20-%20PC-12  (print as QR on each workstation)
+  const p = new URLSearchParams(location.search);
+  if (p.get('reset')) { S.resetToken = p.get('reset'); history.replaceState({}, '', '/'); store.set('ct_token', null); }
+  if (p.get('location')) { S.qrLocation = p.get('location').slice(0,120); history.replaceState({}, '', '/');
+    $('#qrNotice').innerHTML = `${ic('pin')}<span>Workstation QR scanned: <b>${esc(S.qrLocation)}</b>. Sign in to report an issue here.</span>`; $('#qrNotice').classList.remove('hidden'); }
+  hydrateIcons();
+  loadLogo();
+  try { S.meta = await api('GET','/meta'); } catch(e){}
+  S.token = store.get('ct_token');
+  if (S.token && !S.resetToken) await boot(); else await showAuth();
+})();
+</script>
+</body>
+</html>

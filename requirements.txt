@@ -1,0 +1,4 @@
+flask>=2.2
+waitress>=2.1
+gunicorn>=21; platform_system != "Windows"
+pytest>=7
