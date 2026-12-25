@@ -1,0 +1,1381 @@
+{
+ "source": "eeb4b1ea-Class_Room_and_Lab_Details_A_C_Block_V2.xlsx",
+ "rooms": [
+  {
+   "code": "A001",
+   "name": "FM Lab",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "A001 - FM Lab"
+  },
+  {
+   "code": "A002",
+   "name": "Heat & Mass Transfer Lab",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "A002 - Heat & Mass Transfer Lab"
+  },
+  {
+   "code": "A003",
+   "name": "Strength of Materials",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "other",
+   "label": "A003 - Strength of Materials"
+  },
+  {
+   "code": "A004",
+   "name": "MT Lab",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "A004 - MT Lab"
+  },
+  {
+   "code": "A005",
+   "name": "SOM FACULTY ROOM",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "office",
+   "label": "A005 - SOM FACULTY ROOM"
+  },
+  {
+   "code": "A006",
+   "name": "Physical Education Dept.",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "other",
+   "label": "A006 - Physical Education Dept."
+  },
+  {
+   "code": "A007",
+   "name": "Conventional & Dig Manu. Lab",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "A007 - Conventional & Dig Manu. Lab"
+  },
+  {
+   "code": "A008",
+   "name": "Thermal Lab",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "A008 - Thermal Lab"
+  },
+  {
+   "code": "A009",
+   "name": "Psychology Dept.",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "other",
+   "label": "A009 - Psychology Dept."
+  },
+  {
+   "code": "A010",
+   "name": "Training and Placements/Placement Office",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "office",
+   "label": "A010 - Training and Placements/Placement Office"
+  },
+  {
+   "code": "A011",
+   "name": "Intellect Class Room",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "classroom",
+   "label": "A011 - Intellect Class Room"
+  },
+  {
+   "code": "A012",
+   "name": "Bio InNo. Space",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "other",
+   "label": "A012 - Bio InNo. Space"
+  },
+  {
+   "code": "A013",
+   "name": "Inspiration Station",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "other",
+   "label": "A013 - Inspiration Station"
+  },
+  {
+   "code": "A014",
+   "name": "Transport Department/Other Office",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "office",
+   "label": "A014 - Transport Department/Other Office"
+  },
+  {
+   "code": "A015",
+   "name": "House Keeping",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "facility",
+   "label": "A015 - House Keeping"
+  },
+  {
+   "code": "A0Gt",
+   "name": "Gents Rest Room/Toilet",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "restroom",
+   "label": "A0Gt - Gents Rest Room/Toilet"
+  },
+  {
+   "code": "A0WD",
+   "name": "Water Doctor (drinking water point)",
+   "block": "A Block",
+   "floor": "Ground floor",
+   "kind": "water",
+   "label": "A0WD - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "A101",
+   "name": "Seminar Hall",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "hall",
+   "label": "A101 - Seminar Hall"
+  },
+  {
+   "code": "A102",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "classroom",
+   "label": "A102 - Class Room"
+  },
+  {
+   "code": "A103",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "classroom",
+   "label": "A103 - Class Room"
+  },
+  {
+   "code": "A104",
+   "name": "Controller of Examinations/Exam Control Office",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A104 - Controller of Examinations/Exam Control Office"
+  },
+  {
+   "code": "A105",
+   "name": "HR/Office All Inclusive",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A105 - HR/Office All Inclusive"
+  },
+  {
+   "code": "A106",
+   "name": "Controller of Examinations",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A106 - Controller of Examinations"
+  },
+  {
+   "code": "A107",
+   "name": "Pantry/Housekeeping",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "facility",
+   "label": "A107 - Pantry/Housekeeping"
+  },
+  {
+   "code": "A108",
+   "name": "Chairman Office/Office All Inclusive",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A108 - Chairman Office/Office All Inclusive"
+  },
+  {
+   "code": "A109",
+   "name": "Optical Lab",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "lab",
+   "label": "A109 - Optical Lab"
+  },
+  {
+   "code": "A110",
+   "name": "TI Laboratory",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "lab",
+   "label": "A110 - TI Laboratory"
+  },
+  {
+   "code": "A111",
+   "name": "Faculty Room",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A111 - Faculty Room"
+  },
+  {
+   "code": "A112",
+   "name": "Store Room/Central Store",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "facility",
+   "label": "A112 - Store Room/Central Store"
+  },
+  {
+   "code": "A113",
+   "name": "Office/Office All Inclusive",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A113 - Office/Office All Inclusive"
+  },
+  {
+   "code": "A114",
+   "name": "Principal - Administration",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "office",
+   "label": "A114 - Principal - Administration"
+  },
+  {
+   "code": "A1Lt",
+   "name": "Ladies Rest Room/Toilet",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "restroom",
+   "label": "A1Lt - Ladies Rest Room/Toilet"
+  },
+  {
+   "code": "A1WD",
+   "name": "Water Doctor (drinking water point)",
+   "block": "A Block",
+   "floor": "First floor",
+   "kind": "water",
+   "label": "A1WD - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "A201",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A201 - Class Room"
+  },
+  {
+   "code": "A202",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A202 - Class Room"
+  },
+  {
+   "code": "A203",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A203 - Class Room"
+  },
+  {
+   "code": "A204",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A204 - Class Room"
+  },
+  {
+   "code": "A205",
+   "name": "AIDS Faculty Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "office",
+   "label": "A205 - AIDS Faculty Room"
+  },
+  {
+   "code": "A206",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A206 - Class Room"
+  },
+  {
+   "code": "A207",
+   "name": "Manager - Events/Department Office",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "office",
+   "label": "A207 - Manager - Events/Department Office"
+  },
+  {
+   "code": "A208",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A208 - Class Room"
+  },
+  {
+   "code": "A209",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A209 - Class Room"
+  },
+  {
+   "code": "A210",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A210 - Class Room"
+  },
+  {
+   "code": "A211",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A211 - Class Room"
+  },
+  {
+   "code": "A212",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A212 - Class Room"
+  },
+  {
+   "code": "A213",
+   "name": "Class Room",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "A213 - Class Room"
+  },
+  {
+   "code": "A214",
+   "name": "Stephen Hawkings Computer Laboratory",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "lab",
+   "label": "A214 - Stephen Hawkings Computer Laboratory"
+  },
+  {
+   "code": "A215",
+   "name": "Student Affairs",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "other",
+   "label": "A215 - Student Affairs"
+  },
+  {
+   "code": "A2Lt",
+   "name": "Ladies Rest Room/Toilet",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "restroom",
+   "label": "A2Lt - Ladies Rest Room/Toilet"
+  },
+  {
+   "code": "A2WD",
+   "name": "Water Doctor (drinking water point)",
+   "block": "A Block",
+   "floor": "Second floor",
+   "kind": "water",
+   "label": "A2WD - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "A301",
+   "name": "Intellect Class Room",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "classroom",
+   "label": "A301 - Intellect Class Room"
+  },
+  {
+   "code": "A302",
+   "name": "Living Lab 01",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "lab",
+   "label": "A302 - Living Lab 01"
+  },
+  {
+   "code": "A303",
+   "name": "Power House",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "facility",
+   "label": "A303 - Power House"
+  },
+  {
+   "code": "A304",
+   "name": "ICT Store Room/Central Store",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "facility",
+   "label": "A304 - ICT Store Room/Central Store"
+  },
+  {
+   "code": "A305",
+   "name": "Steve Jobs Computer Laboratory",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "lab",
+   "label": "A305 - Steve Jobs Computer Laboratory"
+  },
+  {
+   "code": "A306",
+   "name": "Living Lab 02",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "lab",
+   "label": "A306 - Living Lab 02"
+  },
+  {
+   "code": "A307",
+   "name": "Intellect Class Room",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "classroom",
+   "label": "A307 - Intellect Class Room"
+  },
+  {
+   "code": "A308",
+   "name": "Learning Leaders Lounge",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "hall",
+   "label": "A308 - Learning Leaders Lounge"
+  },
+  {
+   "code": "A3Gt",
+   "name": "Gents Rest Room/Toilet",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "restroom",
+   "label": "A3Gt - Gents Rest Room/Toilet"
+  },
+  {
+   "code": "A3WD",
+   "name": "Water Doctor (drinking water point)",
+   "block": "A Block",
+   "floor": "Third floor",
+   "kind": "water",
+   "label": "A3WD - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "B001",
+   "name": "CB Office",
+   "block": "B Block",
+   "floor": "Ground floor",
+   "kind": "office",
+   "label": "B001 - CB Office"
+  },
+  {
+   "code": "B002",
+   "name": "Rank you Higher",
+   "block": "B Block",
+   "floor": "Ground floor",
+   "kind": "other",
+   "label": "B002 - Rank you Higher"
+  },
+  {
+   "code": "B003",
+   "name": "CBO Pantry",
+   "block": "B Block",
+   "floor": "Ground floor",
+   "kind": "facility",
+   "label": "B003 - CBO Pantry"
+  },
+  {
+   "code": "B004",
+   "name": "Wash Room",
+   "block": "B Block",
+   "floor": "Ground floor",
+   "kind": "restroom",
+   "label": "B004 - Wash Room"
+  },
+  {
+   "code": "B005",
+   "name": "Wash Room",
+   "block": "B Block",
+   "floor": "Ground floor",
+   "kind": "restroom",
+   "label": "B005 - Wash Room"
+  },
+  {
+   "code": "B107",
+   "name": "Laboratory",
+   "block": "B Block",
+   "floor": "First floor",
+   "kind": "lab",
+   "label": "B107 - Laboratory"
+  },
+  {
+   "code": "B301",
+   "name": "Placement Room",
+   "block": "B Block",
+   "floor": "Third floor",
+   "kind": "other",
+   "label": "B301 - Placement Room"
+  },
+  {
+   "code": "C009",
+   "name": "Think Tank Theatre",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "hall",
+   "label": "C009 - Think Tank Theatre"
+  },
+  {
+   "code": "C012",
+   "name": "Laboratory/Additional Workshop",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C012 - Laboratory/Additional Workshop"
+  },
+  {
+   "code": "C013",
+   "name": "Laboratory",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C013 - Laboratory"
+  },
+  {
+   "code": "C014",
+   "name": "Laboratory",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C014 - Laboratory"
+  },
+  {
+   "code": "C015",
+   "name": "CAD Lab",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C015 - CAD Lab"
+  },
+  {
+   "code": "C016",
+   "name": "Post Harvest Lab",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C016 - Post Harvest Lab"
+  },
+  {
+   "code": "C017",
+   "name": "EDC Lab",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C017 - EDC Lab"
+  },
+  {
+   "code": "C018",
+   "name": "Theory of Machines Lab",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "lab",
+   "label": "C018 - Theory of Machines Lab"
+  },
+  {
+   "code": "C019",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "classroom",
+   "label": "C019 - Class Room"
+  },
+  {
+   "code": "C020",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Ground floor",
+   "kind": "classroom",
+   "label": "C020 - Class Room"
+  },
+  {
+   "code": "C110",
+   "name": "IDEA LAB- RFAB X Studio",
+   "block": "C Block",
+   "floor": "First floor",
+   "kind": "lab",
+   "label": "C110 - IDEA LAB- RFAB X Studio"
+  },
+  {
+   "code": "C111",
+   "name": "Brand Builder 001",
+   "block": "C Block",
+   "floor": "First floor",
+   "kind": "other",
+   "label": "C111 - Brand Builder 001"
+  },
+  {
+   "code": "C112",
+   "name": "Brand Builder 002",
+   "block": "C Block",
+   "floor": "First floor",
+   "kind": "other",
+   "label": "C112 - Brand Builder 002"
+  },
+  {
+   "code": "C1Gt",
+   "name": "Gents Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "First floor",
+   "kind": "restroom",
+   "label": "C1Gt - Gents Rest Room/Toilet"
+  },
+  {
+   "code": "C1WD",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "First floor",
+   "kind": "water",
+   "label": "C1WD - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C201",
+   "name": "Experiential Learning Hub",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "hall",
+   "label": "C201 - Experiential Learning Hub"
+  },
+  {
+   "code": "C202",
+   "name": "MBA Faculty Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "office",
+   "label": "C202 - MBA Faculty Room"
+  },
+  {
+   "code": "C203",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C203 - Class Room"
+  },
+  {
+   "code": "C204",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C204 - Class Room"
+  },
+  {
+   "code": "C205",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C205 - Class Room"
+  },
+  {
+   "code": "C206",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C206 - Class Room"
+  },
+  {
+   "code": "C207",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C207 - Class Room"
+  },
+  {
+   "code": "C208",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C208 - Class Room"
+  },
+  {
+   "code": "C209",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C209 - Class Room"
+  },
+  {
+   "code": "C210",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C210 - Class Room"
+  },
+  {
+   "code": "C211",
+   "name": "S&H Faculty Room Extn.",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "office",
+   "label": "C211 - S&H Faculty Room Extn."
+  },
+  {
+   "code": "C212",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C212 - Class Room"
+  },
+  {
+   "code": "C213",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C213 - Class Room"
+  },
+  {
+   "code": "C214",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C214 - Class Room"
+  },
+  {
+   "code": "C215",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C215 - Class Room"
+  },
+  {
+   "code": "C216",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C216 - Class Room"
+  },
+  {
+   "code": "C217",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C217 - Class Room"
+  },
+  {
+   "code": "C218",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C218 - Class Room"
+  },
+  {
+   "code": "C219",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C219 - Class Room"
+  },
+  {
+   "code": "C220",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C220 - Class Room"
+  },
+  {
+   "code": "C221",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C221 - Class Room"
+  },
+  {
+   "code": "C222",
+   "name": "S & H Faculty Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "office",
+   "label": "C222 - S & H Faculty Room"
+  },
+  {
+   "code": "C223",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C223 - Class Room"
+  },
+  {
+   "code": "C224",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C224 - Class Room"
+  },
+  {
+   "code": "C225",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C225 - Class Room"
+  },
+  {
+   "code": "C226",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C226 - Class Room"
+  },
+  {
+   "code": "C227",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C227 - Class Room"
+  },
+  {
+   "code": "C228",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C228 - Class Room"
+  },
+  {
+   "code": "C229",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "classroom",
+   "label": "C229 - Class Room"
+  },
+  {
+   "code": "C2Gt",
+   "name": "Gents Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "restroom",
+   "label": "C2Gt - Gents Rest Room/Toilet"
+  },
+  {
+   "code": "C2Lt",
+   "name": "Ladies Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "restroom",
+   "label": "C2Lt - Ladies Rest Room/Toilet"
+  },
+  {
+   "code": "C2WD1",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "water",
+   "label": "C2WD1 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C2WD2",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Second floor",
+   "kind": "water",
+   "label": "C2WD2 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C301",
+   "name": "MBA Seminar Hall",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "hall",
+   "label": "C301 - MBA Seminar Hall"
+  },
+  {
+   "code": "C316",
+   "name": "Intellect Class Room",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "classroom",
+   "label": "C316 - Intellect Class Room"
+  },
+  {
+   "code": "C324",
+   "name": "Brand Builder Studio",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "lab",
+   "label": "C324 - Brand Builder Studio"
+  },
+  {
+   "code": "C325",
+   "name": "Mac Works LAB",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "lab",
+   "label": "C325 - Mac Works LAB"
+  },
+  {
+   "code": "C326",
+   "name": "AI Skills Lab/Laboratory",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "lab",
+   "label": "C326 - AI Skills Lab/Laboratory"
+  },
+  {
+   "code": "C3Lt",
+   "name": "Ladies Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "restroom",
+   "label": "C3Lt - Ladies Rest Room/Toilet"
+  },
+  {
+   "code": "C3WD1",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "water",
+   "label": "C3WD1 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C3WD2",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Third floor",
+   "kind": "water",
+   "label": "C3WD2 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C401",
+   "name": "Library/Library & Reading Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "hall",
+   "label": "C401 - Library/Library & Reading Room"
+  },
+  {
+   "code": "C402",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C402 - Class Room"
+  },
+  {
+   "code": "C403",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C403 - Class Room"
+  },
+  {
+   "code": "C404",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C404 - Class Room"
+  },
+  {
+   "code": "C405",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C405 - Class Room"
+  },
+  {
+   "code": "C406",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C406 - Class Room"
+  },
+  {
+   "code": "C407",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C407 - Class Room"
+  },
+  {
+   "code": "C408",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C408 - Class Room"
+  },
+  {
+   "code": "C409",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C409 - Class Room"
+  },
+  {
+   "code": "C410",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C410 - Class Room"
+  },
+  {
+   "code": "C411",
+   "name": "HR Extn",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "office",
+   "label": "C411 - HR Extn"
+  },
+  {
+   "code": "C412",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C412 - Class Room"
+  },
+  {
+   "code": "C413",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C413 - Class Room"
+  },
+  {
+   "code": "C414",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C414 - Class Room"
+  },
+  {
+   "code": "C415",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C415 - Class Room"
+  },
+  {
+   "code": "C416",
+   "name": "Intellect Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C416 - Intellect Class Room"
+  },
+  {
+   "code": "C417",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C417 - Class Room"
+  },
+  {
+   "code": "C418",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C418 - Class Room"
+  },
+  {
+   "code": "C419",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C419 - Class Room"
+  },
+  {
+   "code": "C420",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C420 - Class Room"
+  },
+  {
+   "code": "C421",
+   "name": "IQAC",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "office",
+   "label": "C421 - IQAC"
+  },
+  {
+   "code": "C422",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C422 - Class Room"
+  },
+  {
+   "code": "C423",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C423 - Class Room"
+  },
+  {
+   "code": "C424",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C424 - Class Room"
+  },
+  {
+   "code": "C425",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C425 - Class Room"
+  },
+  {
+   "code": "C426",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C426 - Class Room"
+  },
+  {
+   "code": "C427",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C427 - Class Room"
+  },
+  {
+   "code": "C428",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "classroom",
+   "label": "C428 - Class Room"
+  },
+  {
+   "code": "C4Gt",
+   "name": "Gents Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "restroom",
+   "label": "C4Gt - Gents Rest Room/Toilet"
+  },
+  {
+   "code": "C4Lt",
+   "name": "Ladies Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "restroom",
+   "label": "C4Lt - Ladies Rest Room/Toilet"
+  },
+  {
+   "code": "C4WD1",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "water",
+   "label": "C4WD1 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C4WD2",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Fourth floor",
+   "kind": "water",
+   "label": "C4WD2 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "C501",
+   "name": "MCA Staff Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "office",
+   "label": "C501 - MCA Staff Room"
+  },
+  {
+   "code": "C502",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C502 - Class Room"
+  },
+  {
+   "code": "C503",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C503 - Class Room"
+  },
+  {
+   "code": "C504",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C504 - Class Room"
+  },
+  {
+   "code": "C505",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C505 - Class Room"
+  },
+  {
+   "code": "C506",
+   "name": "Intellect Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C506 - Intellect Class Room"
+  },
+  {
+   "code": "C507",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C507 - Class Room"
+  },
+  {
+   "code": "C508",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C508 - Class Room"
+  },
+  {
+   "code": "C509",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C509 - Class Room"
+  },
+  {
+   "code": "C510",
+   "name": "Class Room",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "classroom",
+   "label": "C510 - Class Room"
+  },
+  {
+   "code": "C5Gt",
+   "name": "Gents Rest Room/Toilet",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "restroom",
+   "label": "C5Gt - Gents Rest Room/Toilet"
+  },
+  {
+   "code": "C5WD1",
+   "name": "Water Doctor (drinking water point)",
+   "block": "C Block",
+   "floor": "Fifth floor",
+   "kind": "water",
+   "label": "C5WD1 - Water Doctor (drinking water point)"
+  },
+  {
+   "code": "G001",
+   "name": "Chemistry Lab",
+   "block": "Outside areas",
+   "floor": "",
+   "kind": "lab",
+   "label": "G001 - Chemistry Lab"
+  },
+  {
+   "code": "G002",
+   "name": "Soil Lab",
+   "block": "Outside areas",
+   "floor": "",
+   "kind": "lab",
+   "label": "G002 - Soil Lab"
+  },
+  {
+   "code": "NG201",
+   "name": "NextGen building, second floor",
+   "block": "NextGen",
+   "floor": "Second floor",
+   "kind": "other",
+   "label": "NG201 - NextGen building, second floor"
+  },
+  {
+   "code": "NG301",
+   "name": "NextGen building, third floor",
+   "block": "NextGen",
+   "floor": "Third floor",
+   "kind": "other",
+   "label": "NG301 - NextGen building, third floor"
+  },
+  {
+   "code": "RH",
+   "name": "Research Hub",
+   "block": "Research Hub",
+   "floor": "",
+   "kind": "hall",
+   "label": "Research Hub"
+  }
+ ]
+}

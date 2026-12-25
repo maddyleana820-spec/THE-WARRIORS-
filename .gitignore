@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+data/
+*.db
+*.db-wal
+*.db-shm
+uploads/
+.pytest_cache/
+.venv/
+venv/
+.env
+accounts.csv
+*.before-v2-*.db
+vapid_private.pem
+RTC_logins.csv

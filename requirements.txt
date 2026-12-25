@@ -1,4 +1,6 @@
 flask>=2.2
+cryptography>=41   # phone (push) notifications; already installed on PythonAnywhere
+openpyxl>=3.0      # only for tools/import_rooms.py
 waitress>=2.1
 gunicorn>=21; platform_system != "Windows"
 pytest>=7

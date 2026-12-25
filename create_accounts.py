@@ -2,7 +2,9 @@
 
     py create_accounts.py            (Windows)   /   python3 create_accounts.py
 
-Columns: name,email,role,department,password   role = admin | technician | reporter
+Columns: name,email,role,department,password
+role = superadmin | manager | management | technician | reporter
+       ("admin", "Service Manager", "Management Team", "student" are accepted too)
 Put REAL email addresses in the file so "Forgot password" e-mails reach people.
 accounts.csv contains passwords -> it is in .gitignore and must never be pushed to GitHub.
 """
@@ -25,9 +27,10 @@ with open(path, newline="", encoding="utf-8") as f:
         if db.execute("SELECT 1 FROM users WHERE email = ?", (email,)).fetchone():
             skipped += 1
             continue
-        role = row["role"].strip().lower()
-        if role not in tracker.ROLES or len(row["password"]) < tracker.MIN_PASSWORD:
-            sys.exit("Bad row for %s (role must be admin/technician/reporter, password >= 8 chars)" % email)
+        role = tracker.normalize_role(row["role"])
+        if not role or len(row["password"]) < tracker.MIN_PASSWORD:
+            sys.exit("Bad row for %s (role must be one of %s; password >= 8 characters)"
+                     % (email, ", ".join(tracker.ROLES)))
         db.execute("INSERT INTO users(name, email, password_hash, role, department, active, created_at) VALUES (?,?,?,?,?,1,?)",
                    (row["name"].strip(), email, generate_password_hash(row["password"]), role,
                     row["department"].strip() or None, tracker.now_iso()))
